@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="id" class="dark" data-theme="glass-clear">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PSKU — Next-Gen PlayStation Rental, Warmie & Beverage Lounge</title>
+
+  <!-- Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- QR Code Generator & Scanner -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       SISTEM VARIABEL TEMA KONSISTEN (TANPA GRADASI BIRU-UNGU HARDCODED)
+       ========================================================================= */
+    :root,
+    html[data-theme="glass-clear"] {
+      --bg-base: #090d16;
+      --bg-footer: #050811;
+      --surface-bg: rgba(255, 255, 255, 0.08);
+      --surface-elevated: rgba(255, 255, 255, 0.14);
+      --surface-border: rgba(255, 255, 255, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --btn-primary-bg: #2563eb;
+      --btn-primary-hover: #1d4ed8;
+      --btn-primary-text: #ffffff;
+      --toggle-bg: linear-gradient(135deg, #1e293b, #0f172a);
+      --toggle-text: #f8fafc;
+      --backdrop-glow-1: rgba(255, 255, 255, 0.10);
+      --backdrop-glow-2: rgba(148, 163, 184, 0.08);
+    }
+
+    html[data-theme="charcoal-lime"] {
+      --bg-base: #222222;
+      --bg-footer: #1a1a1a;
+      --surface-bg: rgba(34, 34, 34, 0.92);
+      --surface-elevated: rgba(48, 48, 48, 0.95);
+      --surface-border: rgba(137, 233, 0, 0.55);
+      --text-main: #f4fce8;
+      --text-muted: #bef264;
+      --accent-primary: #89E900;
+      --accent-secondary: #89E900;
+      --btn-primary-bg: #89E900;
+      --btn-primary-hover: #76c900;
+      --btn-primary-text: #141414;
+      --toggle-bg: #222222;
+      --toggle-text: #89E900;
+      --backdrop-glow-1: rgba(137, 233, 0, 0.06);
+      --backdrop-glow-2: transparent;
+    }
+
+    html[data-theme="forest-leaf"] {
+      --bg-base: #064734;
+      --bg-footer: #043325;
+      --surface-bg: rgba(6, 71, 52, 0.92);
+      --surface-elevated: rgba(10, 92, 68, 0.95);
+      --surface-border: rgba(224, 255, 195, 0.55);
+      --text-main: #f3ffea;
+      --text-muted: #E0FFC3;
+      --accent-primary: #E0FFC3;
+      --accent-secondary: #E0FFC3;
+      --btn-primary-bg: #E0FFC3;
+      --btn-primary-hover: #c9f59f;
+      --btn-primary-text: #064734;
+      --toggle-bg: #064734;
+      --toggle-text: #E0FFC3;
+      --backdrop-glow-1: rgba(224, 255, 195, 0.06);
+      --backdrop-glow-2: transparent;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .cyber-bg {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 20%, var(--backdrop-glow-1), transparent 42%),
+        radial-gradient(circle at 85% 30%, var(--backdrop-glow-2), transparent 45%);
+    }
+
+    .glass-panel {
+      background: var(--surface-bg);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--surface-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-nav {
+      background: var(--surface-bg);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid var(--surface-border);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--surface-border);
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .theme-btn-primary:hover:not(:disabled) {
+      background-color: var(--btn-primary-hover);
+    }
+    .theme-btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .theme-btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .theme-accent-text {
+      color: var(--accent-primary);
+    }
+
+    .theme-muted-text {
+      color: var(--text-muted);
+    }
+
+    .app-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--surface-border);
+    }
+
+    /* Gooey Bubble Effect */
+    .gooey-stage {
+      filter: url('#gooey');
+    }
+    .bubble {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+      transform: scale(0.88);
+    }
+    .bubble:hover {
+      transform: scale(1);
+    }
+
+    /* =========================================================================
+       SLIDING AUTH FORM BOX
+       ========================================================================= */
+    .auth-container {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      min-height: 560px;
+      background: var(--bg-base);
+      border-radius: 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      border: 1px solid var(--surface-border);
+    }
+
+    .form-box {
+      position: absolute;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      color: #1e293b;
+      text-align: center;
+      padding: 36px;
+      z-index: 1;
+      transition: .6s ease-in-out 1.2s, visibility 0s 1s;
+    }
+
+    .auth-container.active .form-box {
+      right: 50%;
+    }
+
+    .form-box.register {
+      visibility: hidden;
+    }
+
+    .auth-container.active .form-box.register {
+      visibility: visible;
+    }
+
+    .toggle-box {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .toggle-box::before {
+      content: '';
+      position: absolute;
+      left: -250%;
+      width: 300%;
+      height: 100%;
+      background: var(--toggle-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 150px;
+      z-index: 2;
+      transition: 1.8s ease-in-out;
+    }
+
+    .auth-container.active .toggle-box::before {
+      left: 50%;
+    }
+
+    .toggle-panel {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      color: var(--toggle-text);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 32px;
+      text-align: center;
+      z-index: 2;
+      transition: .6s ease-in-out;
+    }
+
+    .toggle-panel.toggle-left {
+      left: 0;
+      transition-delay: 1.2s;
+    }
+
+    .auth-container.active .toggle-panel.toggle-left {
+      left: -50%;
+      transition-delay: .6s;
+    }
+
+    .toggle-panel.toggle-right {
+      right: -50%;
+      transition-delay: .6s;
+    }
+
+    .auth-container.active .toggle-panel.toggle-right {
+      right: 0;
+      transition-delay: 1.2s;
+    }
+
+    @media screen and (max-width: 768px) {
+      .auth-container {
+        min-height: 620px;
+        border-radius: 22px;
+      }
+      .form-box {
+        bottom: 0;
+        width: 100%;
+        height: 74%;
+        padding: 18px 16px;
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+      .auth-container.active .form-box {
+        right: 0;
+        bottom: 26%;
+      }
+      .toggle-box::before {
+        left: 0;
+        top: -270%;
+        width: 100%;
+        height: 300%;
+        border-radius: 20vw;
+      }
+      .auth-container.active .toggle-box::before {
+        left: 0;
+        top: 74%;
+      }
+      .toggle-panel {
+        width: 100%;
+        height: 26%;
+        padding: 12px 16px;
+      }
+      .toggle-panel h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+      }
+      .toggle-panel p {
+        font-size: 0.7rem;
+        margin-bottom: 0.5rem;
+      }
+      .toggle-panel.toggle-left {
+        top: 0;
+      }
+      .auth-container.active .toggle-panel.toggle-left {
+        left: 0;
+        top: -26%;
+      }
+      .toggle-panel.toggle-right {
+        right: 0;
+        bottom: -26%;
+      }
+      .auth-container.active .toggle-panel.toggle-right {
+        bottom: 0;
+      }
+    }
+
+    /* Text Morph Transition */
+    .morph-word {
+      display: inline-block;
+      transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .morph-out {
+      filter: blur(12px);
+      opacity: 0;
+      transform: translateY(-18px) scale(0.92);
+    }
+
+    /* =========================================================================
+       ANIMASI TAMBAHAN: SPRING, STAGGER, FLOATING & MOTION TRAIL
+       ========================================================================= */
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .anim-float {
+      animation: floatGentle 3.8s ease-in-out infinite;
+    }
+
+    .anim-spring {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .anim-spring:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+    .anim-spring:active {
+      transform: scale(0.96);
+    }
+
+    .motion-trail-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 70;
+      background-color: var(--accent-primary);
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.4);
+      transition: opacity 0.25s ease;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .motion-trail-dot {
+        display: none;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+
+<body class="cyber-bg min-h-screen flex flex-col justify-between">
+
+  <!-- SVG GOOEY FILTER DEFINITION -->
+  <svg class="hidden" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="gooey">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="gooey" />
+        <feComposite in="SourceGraphic" in2="gooey" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- GLOBAL TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MOTION TRAIL DOTS (DESKTOP POINTER) -->
+  <div id="motion-trail-container" aria-hidden="true"></div>
+
+  <!-- GLOBAL LOADING OVERLAY -->
+  <div id="global-loader" class="fixed inset-0 z-[90] bg-black/80 backdrop-blur-md hidden items-center justify-center flex-col gap-4">
+    <div class="w-12 h-12 rounded-2xl border-4 border-t-transparent animate-spin" style="border-color: var(--accent-primary); border-top-color: transparent;"></div>
+    <p id="loader-text" class="text-xs font-semibold tracking-wider uppercase animate-pulse theme-accent-text">Menghubungkan ke PSKU Cloud...</p>
+  </div>
+
+  <!-- TOP HEADER BAR + REAL-TIME WIB CLOCK -->
+  <header class="sticky top-0 z-40 glass-panel border-b">
+    <div class="max-w-md sm:max-w-7xl mx-auto px-3.5 sm:px-6 py-2 flex flex-col gap-1.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('landing')">
+          <div class="w-9 h-9 rounded-xl theme-btn-primary flex items-center justify-center font-display font-extrabold text-lg shadow">
+            P
+          </div>
+          <div>
+            <span id="brand-name-header" class="font-display font-bold text-lg sm:text-xl tracking-tight">PSKU</span>
+            <span class="hidden sm:inline-block ml-2 text-[10px] px-2 py-0.5 rounded-full bg-white/10 border border-white/20 uppercase tracking-widest">Lounge & Warmindo</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theme Switcher Button -->
+          <button onclick="openThemeSwitcherModal()" aria-label="Ubah Warna Tema" title="Ubah Warna Tema" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition">
+            <i data-lucide="palette" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="navigate('cart')" aria-label="Keranjang Belanja" title="Keranjang Belanja" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition">
+            <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full theme-btn-primary text-[11px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Auth / User Status Pill -->
+          <div id="header-auth-area" class="shrink-0">
+            <button onclick="navigate('auth')" class="px-3 py-1.5 rounded-xl theme-btn-primary text-xs font-semibold whitespace-nowrap">
+              Masuk / Daftar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL-TIME INDONESIAN CLOCK (ASIA/JAKARTA - WIB) -->
+      <div class="flex items-center justify-between text-[11px] sm:text-xs theme-muted-text border-t border-white/10 pt-1">
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 theme-accent-text shrink-0"></i>
+          <span id="wib-realtime-clock" aria-live="polite" class="font-mono tracking-tight">Memuat waktu WIB...</span>
+        </div>
+        <span id="api-connection-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10">WIB • Asia/Jakarta</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app-root" class="flex-1 w-full max-w-md sm:max-w-7xl mx-auto pb-28">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- FLOATING BOTTOM GLASS NAVIGATION BAR -->
+  <nav id="bottom-nav" aria-label="Navigasi Utama" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div id="bottom-nav-items" class="glass-nav rounded-full px-2 py-1.5 grid grid-cols-5 items-center justify-items-center gap-1">
+      <!-- Populated dynamically based on role (Customer vs Admin) -->
+    </div>
+  </nav>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div id="custom-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 shadow-2xl transform transition-all" id="custom-modal-card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-title" class="font-display font-bold text-xl">Modal</h3>
+        <button onclick="closeModal()" aria-label="Tutup Modal" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm space-y-4 max-h-[75vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer pt-8 pb-28 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs theme-muted-text">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-base" style="color: var(--text-main);">PSKU</span>
+        <span>•</span>
+        <span id="footer-address">Next-Gen PlayStation Rental & Warmindo Lounge</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>&copy; 2026 PSKU Platform. Crafted with precision by <strong id="footer-credit-name" class="theme-accent-text font-display tracking-wider">SIFA</strong>.</span>
+        <a id="footer-sheet-ref" href="#" target="_blank" rel="noopener noreferrer" class="hidden underline text-[11px] theme-accent-text">Database Ref</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       FRONTEND JAVASCRIPT ENGINE (AUDITED & HARDENED)
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI DEPLOYMENT UNTUK GITHUB PAGES
+     * Tempelkan URL Web App Google Apps Script dan URL Google Sheet Anda di bawah ini.
+     * =========================================================================
+     */
+    const CONFIG = {
+      API_URL: "AKfycbxjzaktqEl1ezoRYeHZnW8XkE1bKpgEBsSHSUpbkr-7pBZPzOlPSn66INGATLCuVav4",
+      SPREADSHEET_URL: "https://script.google.com/macros/s/AKfycbxjzaktqEl1ezoRYeHZnW8XkE1bKpgEBsSHSUpbkr-7pBZPzOlPSn66INGATLCuVav4/exec"
+    };
+
+    // GLOBAL APPLICATION STATE
+    const state = {
+      currentPage: 'auth',
+      theme: localStorage.getItem('psku_theme') || 'glass-clear',
+      user: null,
+      token: sessionStorage.getItem('psku_token') || null,
+      isSubmitting: false,
+      publicData: {
+        settings: {
+          app_name: 'PSKU',
+          footer_credit: 'SIFA',
+          hero_title: 'NEXT-GEN GAMING & WARMINDO LOUNGE',
+          hero_subtitle: 'Main PS5 Pro tanpa lag ditemani Warmie pedas dan minuman dingin premium.',
+          voucher_target_default: '10'
+        },
+        categories: [],
+        products: [],
+        units: [],
+        rewards: [],
+        banners: [],
+        promos: [],
+        publicSchedule: []
+      },
+      customerData: null,
+      adminData: null,
+      adminTab: 'overview',
+      cart: JSON.parse(localStorage.getItem('psku_cart') || '[]'),
+      selectedCategory: 'ALL',
+      selectedRentalMode: 'ALL',
+      selectedUnitForBooking: null
+    };
+
+    // =========================================================================
+    // 1. KEAMANAN & SANITASI XSS
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url, fallback = 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80') {
+      if (!url) return fallback;
+      const trimmed = String(url).trim();
+      if (/^https?:\/\//i.test(trimmed)) return escapeHTML(trimmed);
+      return fallback;
+    }
+
+    function isApiConfigured() {
+      return CONFIG.API_URL &&
+        !CONFIG.API_URL.includes("TEMPEL_URL_WEB_APP") &&
+        /^https:\/\/script\.google\.com\//i.test(CONFIG.API_URL.trim());
+    }
+
+    // =========================================================================
+    // 2. SISTEM WAKTU REAL-TIME INDONESIA (ASIA/JAKARTA - WIB)
+    // =========================================================================
+    const wibDateFormatter = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    const wibTimeFormatter = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+
+    function getCurrentWibString() {
+      const now = new Date();
+      const tanggal = wibDateFormatter.format(now);
+      const jam = wibTimeFormatter.format(now).replace(/\./g, ':');
+      return `${tanggal} | ${jam} WIB`;
+    }
+
+    function getTodayWibIsoDate() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach(p => map[p.type] = p.value);
+      return `${map.year}-${map.month}-${map.day}`;
+    }
+
+    function startWibRealtimeClock() {
+      const clockEl = document.getElementById('wib-realtime-clock');
+      if (!clockEl) return;
+      const update = () => {
+        clockEl.textContent = getCurrentWibString();
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // =========================================================================
+    // 3. SMOOTH SCROLL, TOAST, LOADER & MODAL
+    // =========================================================================
+    let lenis;
+    function initSmoothScroll() {
+      if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+    }
+
+    // =========================================================================
+    // SCRAMBLE DECODE TEXT EFFECT, STAGGER SPRING & MOTION TRAIL ENGINE
+    // =========================================================================
+    const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@*";
+
+    function scrambleDecodeElement(el, durationMs = 750) {
+      if (!el) return;
+      const finalText = el.dataset.finalText || el.textContent.trim();
+      if (!finalText) return;
+      el.dataset.finalText = finalText;
+
+      if (el._scrambleTimer) clearInterval(el._scrambleTimer);
+      const startTime = Date.now();
+      const length = finalText.length;
+
+      el._scrambleTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(1, elapsed / durationMs);
+        const revealedCount = Math.floor(progress * length);
+
+        let output = "";
+        for (let i = 0; i < length; i++) {
+          const ch = finalText[i];
+          if (ch === " " || ch === "." || ch === "|") {
+            output += ch;
+          } else if (i < revealedCount) {
+            output += ch;
+          } else {
+            output += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          }
+        }
+        el.textContent = output;
+
+        if (progress >= 1) {
+          clearInterval(el._scrambleTimer);
+          el._scrambleTimer = null;
+          el.textContent = finalText;
+        }
+      }, 28);
+    }
+
+    function applyPageSpringAndScrambleAnimations() {
+      const root = document.getElementById('app-root');
+      if (!root || typeof gsap === 'undefined') return;
+
+      // 1. Scramble Decode Text Effect pada judul & label utama
+      root.querySelectorAll('h1, .scramble-text').forEach((node, idx) => {
+        scrambleDecodeElement(node, 650 + idx * 120);
+      });
+
+      // 2. Stagger Spring Entrance untuk kartu, promo, unit PS & menu Warmie
+      const staggerTargets = root.querySelectorAll('.glass-panel, .stagger-card');
+      if (staggerTargets.length > 0) {
+        staggerTargets.forEach(card => card.classList.add('anim-spring'));
+        gsap.fromTo(
+          staggerTargets,
+          { opacity: 0, y: 24, scale: 0.94 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.65,
+            stagger: { amount: 0.36, from: "start" },
+            ease: "back.out(1.6)",
+            clearProps: "transform"
+          }
+        );
+      }
+
+      // 3. Floating lembut pada kartu promo & elemen hero
+      const floatTargets = root.querySelectorAll('.anim-float-target');
+      floatTargets.forEach((el, i) => {
+        el.classList.add('anim-float');
+        el.style.animationDelay = `${i * 0.35}s`;
+      });
+    }
+
+    function initMotionTrail() {
+      if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        return;
+      }
+      const container = document.getElementById('motion-trail-container');
+      if (!container || container.children.length > 0) return;
+
+      const trailCount = 7;
+      const dots = [];
+      const positions = [];
+
+      for (let i = 0; i < trailCount; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'motion-trail-dot';
+        const scale = 1 - i * 0.11;
+        dot.style.width = `${Math.max(4, Math.round(10 * scale))}px`;
+        dot.style.height = `${Math.max(4, Math.round(10 * scale))}px`;
+        container.appendChild(dot);
+        dots.push(dot);
+        positions.push({ x: -100, y: -100 });
+      }
+
+      let pointerActive = false;
+      let targetX = -100;
+      let targetY = -100;
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!pointerActive) {
+          pointerActive = true;
+          positions.forEach(p => { p.x = targetX; p.y = targetY; });
+          dots.forEach((d, idx) => {
+            d.style.opacity = String(Math.max(0.1, 0.55 - idx * 0.07));
+          });
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointerActive = false;
+        dots.forEach(d => { d.style.opacity = '0'; });
+      });
+
+      function stepTrail() {
+        if (pointerActive) {
+          let leaderX = targetX;
+          let leaderY = targetY;
+          dots.forEach((dot, idx) => {
+            const pos = positions[idx];
+            const ease = 0.36 - idx * 0.03;
+            pos.x += (leaderX - pos.x) * Math.max(0.1, ease);
+            pos.y += (leaderY - pos.y) * Math.max(0.1, ease);
+            dot.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`;
+            leaderX = pos.x;
+            leaderY = pos.y;
+          });
+        }
+        requestAnimationFrame(stepTrail);
+      }
+      requestAnimationFrame(stepTrail);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'border-emerald-500/60 bg-emerald-950/95 text-emerald-100',
+        error: 'border-rose-500/60 bg-rose-950/95 text-rose-100',
+        info: 'border-sky-500/60 bg-slate-900/95 text-sky-100'
+      };
+      const icons = { success: 'check-circle', error: 'alert-triangle', info: 'info' };
+
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-2xl border backdrop-blur-xl shadow-2xl text-xs sm:text-sm ${colors[type] || colors.info}`;
+      el.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0 mt-0.5"></i>
+        <div class="flex-1 leading-snug">${escapeHTML(message)}</div>
+      `;
+      container.appendChild(el);
+      lucide.createIcons();
+
+      gsap.fromTo(el, { opacity: 0, y: -12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.25 });
+      setTimeout(() => {
+        gsap.to(el, { opacity: 0, y: -10, duration: 0.25, onComplete: () => el.remove() });
+      }, 4200);
+    }
+
+    function setLoading(isLoading, text = "Memproses permintaan...") {
+      const loader = document.getElementById('global-loader');
+      document.getElementById('loader-text').textContent = text;
+      loader.style.display = isLoading ? 'flex' : 'none';
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const modal = document.getElementById('custom-modal');
+      modal.style.display = 'flex';
+      lucide.createIcons();
+      gsap.fromTo('#custom-modal-card', { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2 });
+    }
+
+    function closeModal() {
+      if (activeQrScanner) {
+        activeQrScanner.stop().catch(() => {});
+        activeQrScanner = null;
+      }
+      document.getElementById('custom-modal').style.display = 'none';
+    }
+
+    // =========================================================================
+    // 4. API CLIENT KE GOOGLE APPS SCRIPT WEB APP
+    // =========================================================================
+    async function apiCall(payload, showLoader = true) {
+      if (!isApiConfigured()) {
+        showToast("Konfigurasi CONFIG.API_URL belum diisi dengan URL Web App Google Apps Script.", "error");
+        return { status: "error", message: "CONFIG.API_URL belum dikonfigurasi." };
+      }
+
+      if (showLoader) setLoading(true);
+      try {
+        const body = JSON.stringify({ ...payload, token: state.token });
+        const response = await fetch(CONFIG.API_URL.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: body
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: Gagal menghubungi server.`);
+        }
+
+        const rawText = await response.text();
+        if (!rawText) {
+          throw new Error("Respons kosong dari server Google Apps Script.");
+        }
+
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error("Format respons server tidak valid (bukan JSON). Pastikan Web App di-deploy dengan akses 'Anyone'.");
+        }
+
+        if (result.status === "error" && result.message && result.message.includes("UNAUTHORIZED")) {
+          state.user = null;
+          state.token = null;
+          sessionStorage.removeItem('psku_token');
+          updateAuthUI();
+          navigate('auth');
+        }
+        return result;
+      } catch (err) {
+        showToast("Koneksi API bermasalah: " + err.message, "error");
+        return { status: "error", message: err.message };
+      } finally {
+        if (showLoader) setLoading(false);
+      }
+    }
+
+    function formatRp(num) {
+      return "Rp " + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    // =========================================================================
+    // 5. BOOTSTRAP & TEMA
+    // =========================================================================
+    async function bootstrapApp() {
+      startWibRealtimeClock();
+      applyTheme(state.theme, false);
+      initMoodKeyboardNav();
+      initSmoothScroll();
+      initMotionTrail();
+      updateCartBadge();
+      renderBottomNav();
+
+      const sheetRef = document.getElementById('footer-sheet-ref');
+      if (sheetRef && CONFIG.SPREADSHEET_URL && /^https:\/\/docs\.google\.com\/spreadsheets\//i.test(CONFIG.SPREADSHEET_URL)) {
+        sheetRef.href = CONFIG.SPREADSHEET_URL;
+        sheetRef.classList.remove('hidden');
+      }
+
+      const connBadge = document.getElementById('api-connection-badge');
+      if (isApiConfigured()) {
+        if (connBadge) connBadge.textContent = "API Terhubung • WIB";
+        const pub = await apiCall({ action: 'getPublicData' }, false);
+        if (pub.status === 'success') {
+          state.publicData = pub;
+          applyBrandingSettings();
+        }
+
+        if (state.token) {
+          const authRes = await apiCall({ action: 'verifyToken' }, false);
+          if (authRes.status === 'success' && authRes.user) {
+            state.user = authRes.user;
+            if (state.currentPage === 'auth') {
+              state.currentPage = state.user.role === 'admin' ? 'admin' : 'landing';
+            }
+            if (state.user.role === 'admin') {
+              await loadAdminData(false);
+            } else {
+              await loadCustomerData(false);
+            }
+          } else {
+            state.token = null;
+            sessionStorage.removeItem('psku_token');
+            state.currentPage = 'auth';
+          }
+        } else {
+          state.currentPage = 'auth';
+        }
+      } else {
+        if (connBadge) connBadge.textContent = "API Belum Diatur • WIB";
+        state.currentPage = 'auth';
+      }
+
+      updateAuthUI();
+      renderCurrentPage();
+    }
+
+    function applyTheme(themeKey, persist = true) {
+      const validThemes = ['glass-clear', 'charcoal-lime', 'forest-leaf'];
+      const chosen = validThemes.includes(themeKey) ? themeKey : 'glass-clear';
+      state.theme = chosen;
+      document.documentElement.dataset.theme = chosen;
+      document.documentElement.dataset.mood = chosen;
+      if (persist) localStorage.setItem('psku_theme', chosen);
+    }
+
+    function openThemeSwitcherModal() {
+      openModal("Pilih Warna Tema Aplikasi", `
+        <div class="space-y-3">
+          <button onclick="selectAppTheme('glass-clear')" class="w-full p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-left transition">
+            <div>
+              <div class="font-bold">1. Glass Alas Bening (Default)</div>
+              <div class="text-xs theme-muted-text">Transparan kaca bening dengan aksen biru langit</div>
+            </div>
+            <span class="w-6 h-6 rounded-full bg-sky-400/50 border border-white"></span>
+          </button>
+
+          <button onclick="selectAppTheme('charcoal-lime')" class="w-full p-4 rounded-2xl bg-[#222222] hover:opacity-95 border border-[#89E900] flex items-center justify-between text-left transition">
+            <div>
+              <div class="font-bold text-[#89E900]">2. Charcoal (#222222) & Lime Green (#89E900)</div>
+              <div class="text-xs text-[#bef264]">Kontras gelap arang dengan aksen hijau limau</div>
+            </div>
+            <div class="flex -space-x-1.5">
+              <span class="w-5 h-5 rounded-full bg-[#222222] border border-[#89E900]"></span>
+              <span class="w-5 h-5 rounded-full bg-[#89E900]"></span>
+            </div>
+          </button>
+
+          <button onclick="selectAppTheme('forest-leaf')" class="w-full p-4 rounded-2xl bg-[#064734] hover:opacity-95 border border-[#E0FFC3] flex items-center justify-between text-left transition">
+            <div>
+              <div class="font-bold text-[#E0FFC3]">3. Forest (#064734) & Leaf (#E0FFC3)</div>
+              <div class="text-xs text-[#E0FFC3]/80">Nuansa hutan hijau tua dengan sorotan daun muda</div>
+            </div>
+            <div class="flex -space-x-1.5">
+              <span class="w-5 h-5 rounded-full bg-[#064734] border border-[#E0FFC3]"></span>
+              <span class="w-5 h-5 rounded-full bg-[#E0FFC3]"></span>
+            </div>
+          </button>
+        </div>
+      `);
+    }
+
+    function selectAppTheme(themeKey) {
+      applyTheme(themeKey, true);
+      closeModal();
+      showToast("Tema warna aplikasi berhasil diperbarui.", "success");
+    }
+
+    function initMoodKeyboardNav() {
+      const moods = ["glass-clear", "charcoal-lime", "forest-leaf"];
+      const root = document.documentElement;
+      if (!root.dataset.mood) root.dataset.mood = state.theme;
+      const stops = Array.from(document.querySelectorAll("[data-mood-stop]"));
+      const toggle = document.getElementById("mood-toggle") || root;
+
+      const setMood = (mood, shouldPersist = true) => {
+        root.dataset.mood = mood;
+        applyTheme(mood, shouldPersist);
+      };
+
+      toggle.addEventListener("keydown", (e) => {
+        const i = moods.indexOf(root.dataset.mood);
+        let next = {
+          ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1,
+          ArrowUp: i - 1,
+          Home: 0,
+          End: moods.length - 1,
+        }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        next = (next + moods.length) % moods.length;
+        setMood(moods[next], true);
+        if (stops[next]) stops[next].focus();
+      });
+    }
+
+    function applyBrandingSettings() {
+      const s = state.publicData.settings || {};
+      const headerBrand = document.getElementById('brand-name-header');
+      const footerCredit = document.getElementById('footer-credit-name');
+      const footerAddr = document.getElementById('footer-address');
+      if (headerBrand && s.app_name) headerBrand.textContent = s.app_name;
+      if (footerCredit && s.footer_credit) footerCredit.textContent = s.footer_credit;
+      if (footerAddr && s.address) footerAddr.textContent = s.address;
+    }
+
+    // =========================================================================
+    // 6. AUTENTIKASI: LOGIN, REGISTER, FORGOT PASSWORD & LOGOUT
+    // =========================================================================
+    function togglePasswordVisibility(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+
+      try {
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        const res = await apiCall({ action: 'login', email, password }, true);
+        if (res.status === 'success' && res.token && res.user) {
+          state.token = res.token;
+          state.user = res.user;
+          sessionStorage.setItem('psku_token', res.token);
+          showToast(`Selamat datang kembali, ${res.user.name}!`, 'success');
+          updateAuthUI();
+
+          if (res.user.role === 'admin') {
+            await loadAdminData(false);
+            navigate('admin');
+          } else {
+            await loadCustomerData(false);
+            navigate('landing');
+          }
+        } else {
+          showToast(res.message || "Gagal masuk. Periksa email dan password Anda.", 'error');
+        }
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+
+      try {
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const password = document.getElementById('reg-password').value;
+
+        const res = await apiCall({ action: 'register', name, email, phone, password }, true);
+        if (res.status === 'success') {
+          showToast(res.message, 'success');
+          const box = document.getElementById('auth-box-wrapper');
+          if (box) box.classList.remove('active');
+          const loginEmailInput = document.getElementById('login-email');
+          if (loginEmailInput) loginEmailInput.value = email;
+        } else {
+          showToast(res.message || "Registrasi gagal.", 'error');
+        }
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    async function handleLogout() {
+      await apiCall({ action: 'logout' }, false);
+      state.user = null;
+      state.token = null;
+      state.customerData = null;
+      state.adminData = null;
+      sessionStorage.removeItem('psku_token');
+      updateAuthUI();
+      showToast("Anda telah keluar dari akun.", "info");
+      navigate('auth');
+    }
+
+    function renderForgotPasswordPage() {
+      return `
+        <div class="min-h-[70vh] flex items-center justify-center px-4 py-8">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-5">
+            <div class="text-center space-y-1">
+              <h2 class="font-display text-2xl font-bold">Reset Password</h2>
+              <p class="text-xs theme-muted-text">Verifikasi email & nomor WhatsApp terdaftar untuk membuat password baru.</p>
+            </div>
+            <form onsubmit="handleResetPasswordSubmit(event)" class="space-y-4">
+              <div>
+                <label for="fp-email" class="text-xs font-semibold">Email Terdaftar</label>
+                <input type="email" id="fp-email" required placeholder="nama@email.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+              </div>
+              <div>
+                <label for="fp-phone" class="text-xs font-semibold">Nomor WhatsApp Terdaftar</label>
+                <input type="tel" id="fp-phone" required placeholder="08xxxxxxxxxx" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+              </div>
+              <div>
+                <label for="fp-newpass" class="text-xs font-semibold">Password Baru (min 6 karakter)</label>
+                <div class="relative mt-1">
+                  <input type="password" id="fp-newpass" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-white/10 border border-white/20 text-sm">
+                  <button type="button" id="btn-toggle-fp-pass" onclick="togglePasswordVisibility('fp-newpass', 'btn-toggle-fp-pass')" aria-label="Tampilkan atau sembunyikan password baru" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 theme-muted-text hover:opacity-100">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold text-sm">Perbarui Password</button>
+            </form>
+            <div class="text-center">
+              <button onclick="navigate('auth')" class="text-xs font-semibold underline theme-accent-text">Kembali ke Halaman Login</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleResetPasswordSubmit(e) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'resetPassword',
+        email: document.getElementById('fp-email').value.trim(),
+        phone: document.getElementById('fp-phone').value.trim(),
+        newPassword: document.getElementById('fp-newpass').value
+      }, true);
+
+      if (res.status === 'success') {
+        showToast(res.message, 'success');
+        navigate('auth');
+      } else {
+        showToast(res.message, 'error');
+      }
+    }
+
+    function updateAuthUI() {
+      const area = document.getElementById('header-auth-area');
+      renderBottomNav();
+      if (!area) return;
+
+      if (!state.user) {
+        area.innerHTML = `
+          <button onclick="navigate('auth')" class="px-3 py-1.5 rounded-xl theme-btn-primary text-xs font-semibold whitespace-nowrap">
+            Masuk / Daftar
+          </button>
+        `;
+        return;
+      }
+
+      const firstName = escapeHTML(state.user.name.split(' ')[0]);
+      area.innerHTML = `
+        <div class="flex items-center gap-1.5">
+          <button onclick="navigate('${state.user.role === 'admin' ? 'admin' : 'profile'}')" class="px-3 py-1.5 rounded-xl theme-btn-primary text-xs font-semibold whitespace-nowrap">
+            ${state.user.role === 'admin' ? 'Admin' : firstName}
+          </button>
+          <button onclick="handleLogout()" aria-label="Keluar" title="Keluar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. NAVIGASI BOTTOM BAR & ROUTING
+    // =========================================================================
+    function renderBottomNav() {
+      const navContainer = document.getElementById('bottom-nav-items');
+      if (!navContainer) return;
+      const isAdmin = state.user && state.user.role === 'admin';
+
+      const leftItems = isAdmin ? [
+        { id: 'landing', icon: 'home', label: 'Home' },
+        { id: 'rental', icon: 'gamepad-2', label: 'Rental' }
+      ] : [
+        { id: 'landing', icon: 'home', label: 'Home' },
+        { id: 'rental', icon: 'gamepad-2', label: 'Rental' }
+      ];
+
+      const rightItems = isAdmin ? [
+        { id: 'menu', icon: 'flame', label: 'Warmie' },
+        { id: 'admin', icon: 'shield-check', label: 'Profil' }
+      ] : [
+        { id: 'menu', icon: 'flame', label: 'Warmie' },
+        { id: 'profile', icon: 'user', label: 'Profil' }
+      ];
+
+      const renderNavBtn = (item) => {
+        const active = state.currentPage === item.id;
+        return `
+          <button type="button" onclick="navigate('${item.id}')" aria-label="${item.label}" class="relative w-full flex flex-col items-center justify-center px-1.5 py-1.5 rounded-full transition-all ${active ? 'theme-btn-primary shadow-md' : 'theme-muted-text hover:opacity-100'}">
+            <i data-lucide="${item.icon}" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span class="text-[10px] font-semibold mt-0.5 leading-none truncate">${item.label}</span>
+          </button>
+        `;
+      };
+
+      const centerButtonHtml = isAdmin
+        ? `
+          <button type="button" onclick="openQrScannerModal()" aria-label="Scan QR Voucher Customer" class="relative -mt-6 w-14 h-14 rounded-full theme-btn-primary border-2 border-white/70 shadow-2xl flex flex-col items-center justify-center transition transform active:scale-95">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+            <span class="text-[8px] font-extrabold tracking-tight mt-0.5">SCAN</span>
+          </button>
+        `
+        : `
+          <button type="button" onclick="navigate('voucher')" aria-label="Voucher Saya" class="relative -mt-6 w-14 h-14 rounded-full theme-btn-primary border-2 border-white/70 shadow-2xl flex flex-col items-center justify-center transition transform active:scale-95 ${state.currentPage === 'voucher' ? 'ring-2 ring-white' : ''}">
+            <i data-lucide="ticket" class="w-5 h-5"></i>
+            <span class="text-[8px] font-extrabold tracking-tight mt-0.5">VOUCHER</span>
+          </button>
+        `;
+
+      navContainer.innerHTML = `
+        ${leftItems.map(renderNavBtn).join('')}
+        ${centerButtonHtml}
+        ${rightItems.map(renderNavBtn).join('')}
+      `;
+      lucide.createIcons();
+    }
+
+    async function loadCustomerData(showLoader = true) {
+      const res = await apiCall({ action: 'getCustomerDashboard' }, showLoader);
+      if (res.status === 'success') {
+        state.customerData = res;
+      }
+    }
+
+    async function loadAdminData(showLoader = true) {
+      const res = await apiCall({ action: 'getAdminDashboard' }, showLoader);
+      if (res.status === 'success') {
+        state.adminData = res;
+      }
+    }
+
+    async function navigate(page, params = {}) {
+      if (activeQrScanner) {
+        activeQrScanner.stop().catch(() => {});
+        activeQrScanner = null;
+      }
+
+      if (params.unit) state.selectedUnitForBooking = params.unit;
+
+      if (page === 'admin' && (!state.user || state.user.role !== 'admin')) {
+        showToast("Halaman Admin hanya dapat diakses oleh Admin terautentikasi.", "error");
+        page = 'auth';
+      }
+
+      if ((page === 'profile' || page === 'voucher' || page === 'booking') && !state.user) {
+        showToast("Silakan login terlebih dahulu untuk melanjutkan.", "info");
+        page = 'auth';
+      }
+
+      state.currentPage = page;
+      renderBottomNav();
+
+      if (state.user && state.user.role === 'customer' && (page === 'profile' || page === 'voucher')) {
+        await loadCustomerData(true);
+      }
+      if (state.user && state.user.role === 'admin' && page === 'admin') {
+        await loadAdminData(true);
+      }
+
+      renderCurrentPage();
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+    }
+
+    function renderCurrentPage() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      switch (state.currentPage) {
+        case 'auth':
+          root.innerHTML = renderAuthPage();
+          break;
+        case 'forgot':
+          root.innerHTML = renderForgotPasswordPage();
+          break;
+        case 'rental':
+          root.innerHTML = renderRentalPage();
+          break;
+        case 'booking':
+          root.innerHTML = renderBookingPage();
+          break;
+        case 'menu':
+          root.innerHTML = renderMenuPage();
+          break;
+        case 'cart':
+          root.innerHTML = renderCartPage();
+          break;
+        case 'voucher':
+          root.innerHTML = renderVoucherPage();
+          renderVoucherBundleQrIfReady();
+          break;
+        case 'profile':
+          root.innerHTML = renderCustomerDashboardPage();
+          break;
+        case 'admin':
+          root.innerHTML = renderAdminDashboardPage();
+          break;
+        case 'landing':
+        default:
+          root.innerHTML = renderLandingPage();
+          break;
+      }
+      lucide.createIcons();
+      applyPageSpringAndScrambleAnimations();
+    }
+
+    // =========================================================================
+    // 8. HALAMAN LANDING & AUTH
+    // =========================================================================
+    function renderLandingPage() {
+      const s = state.publicData.settings || {};
+      const units = (state.publicData.units || []).slice(0, 3);
+      const products = (state.publicData.products || []).slice(0, 4);
+      const promos = (state.publicData.promos && state.publicData.promos.length > 0)
+        ? state.publicData.promos
+        : [
+            { code: 'WARMIE10', title: 'Promo Warmie & Rental', discount_value: 10000, discount_type: 'nominal' },
+            { code: 'LOYAL10', title: '10 Voucher = Gratis PS5 / Combo', discount_value: 10, discount_type: 'voucher' }
+          ];
+
+      return `
+        <div class="px-4 sm:px-6 py-6 space-y-10">
+          <section class="glass-panel rounded-3xl p-6 sm:p-10 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">
+              <span class="morph-word scramble-text font-display font-bold theme-accent-text">PLAY. EAT. DRINK. REPEAT.</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+              ${escapeHTML(s.hero_title || 'NEXT-GEN GAMING & WARMINDO LOUNGE')}
+            </h1>
+            <p class="text-xs sm:text-sm theme-muted-text max-w-xl">
+              ${escapeHTML(s.hero_subtitle || 'Main PS5 Pro tanpa lag ditemani Warmie pedas dan minuman dingin premium.')}
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="navigate('rental')" class="px-5 py-3 rounded-xl theme-btn-primary anim-spring anim-float-target text-xs font-bold">
+                Booking Rental PS
+              </button>
+              <button onclick="navigate('menu')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 anim-spring text-xs font-bold">
+                Pesan Warmie & Minuman
+              </button>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="scramble-text font-display text-lg sm:text-xl font-bold">Promo & Voucher Aktif</h2>
+              <button onclick="navigate('voucher')" class="text-xs font-semibold underline theme-accent-text">Cek Voucher</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${promos.map((pr, idx) => `
+                <div class="stagger-card anim-float-target glass-panel rounded-3xl p-5 flex items-center justify-between gap-4 border border-white/25" style="animation-delay: ${(idx * 0.45).toFixed(2)}s;">
+                  <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-mono font-bold theme-accent-text">${escapeHTML(pr.code || 'PROMO')}</span>
+                    <h3 class="font-display font-bold text-base">${escapeHTML(pr.title || 'Penawaran Spesial PSKU')}</h3>
+                    <p class="text-xs theme-muted-text">${pr.discount_type === 'percent' ? `Diskon ${escapeHTML(pr.discount_value)}%` : pr.discount_type === 'voucher' ? `Kumpulkan ${escapeHTML(pr.discount_value)} voucher tervalidasi` : `Potongan hingga ${formatRp(pr.discount_value)}`}</p>
+                  </div>
+                  <button onclick="navigate('menu')" class="px-3.5 py-2.5 rounded-xl theme-btn-primary text-xs font-bold shrink-0">
+                    Pakai
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="scramble-text font-display text-xl font-bold">Unit PlayStation</h2>
+              <button onclick="navigate('rental')" class="text-xs font-semibold underline theme-accent-text">Lihat Semua</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${units.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada unit PS tersedia.</p>` : units.map(u => renderUnitCard(u)).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="scramble-text font-display text-xl font-bold">Warmie & Minuman</h2>
+              <button onclick="navigate('menu')" class="text-xs font-semibold underline theme-accent-text">Lihat Semua</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              ${products.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada produk tersedia.</p>` : products.map(p => renderProductCard(p)).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAuthPage() {
+      return `
+        <div class="min-h-[75vh] flex items-center justify-center px-3 sm:px-6 py-6">
+          <div id="auth-box-wrapper" class="auth-container">
+            <div class="form-box login">
+              <form onsubmit="handleLoginSubmit(event)" class="w-full max-w-xs mx-auto space-y-3 text-left">
+                <h2 class="font-display text-2xl font-bold text-slate-900 text-center">Masuk PSKU</h2>
+                <p class="text-xs text-slate-500 text-center">Akses akun Customer atau Admin</p>
+                <div>
+                  <label for="login-email" class="text-xs font-semibold text-slate-700">Email</label>
+                  <input type="email" id="login-email" required placeholder="nama@email.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                </div>
+                <div>
+                  <label for="login-password" class="text-xs font-semibold text-slate-700">Password</label>
+                  <div class="relative mt-1">
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                    <button type="button" id="btn-toggle-login-pass" onclick="togglePasswordVisibility('login-password', 'btn-toggle-login-pass')" aria-label="Lihat atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900">
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <button type="button" onclick="navigate('forgot')" class="text-xs font-semibold text-slate-700 hover:underline">Lupa Password?</button>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold text-sm">Masuk</button>
+              </form>
+            </div>
+
+            <div class="form-box register">
+              <form onsubmit="handleRegisterSubmit(event)" class="w-full max-w-xs mx-auto space-y-2.5 text-left">
+                <h2 class="font-display text-2xl font-bold text-slate-900 text-center">Daftar Akun</h2>
+                <p class="text-xs text-slate-500 text-center">Kumpulkan 10 voucher & tukar hadiah</p>
+                <div>
+                  <label for="reg-name" class="text-xs font-semibold text-slate-700">Nama Lengkap</label>
+                  <input type="text" id="reg-name" required placeholder="Nama Anda" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                </div>
+                <div>
+                  <label for="reg-email" class="text-xs font-semibold text-slate-700">Email</label>
+                  <input type="email" id="reg-email" required placeholder="email@contoh.com" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                </div>
+                <div>
+                  <label for="reg-phone" class="text-xs font-semibold text-slate-700">Nomor WhatsApp</label>
+                  <input type="tel" id="reg-phone" required placeholder="08xxxxxxxxxx" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                </div>
+                <div>
+                  <label for="reg-password" class="text-xs font-semibold text-slate-700">Password (min 6 karakter)</label>
+                  <div class="relative mt-1">
+                    <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2 pr-10 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                    <button type="button" id="btn-toggle-reg-pass" onclick="togglePasswordVisibility('reg-password', 'btn-toggle-reg-pass')" aria-label="Lihat atau sembunyikan password pendaftaran" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900">
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl theme-btn-primary font-bold text-sm">Daftar Sekarang</button>
+              </form>
+            </div>
+
+            <div class="toggle-box">
+              <div class="toggle-panel toggle-left">
+                <h3 class="font-display text-2xl font-bold mb-1">Baru di PSKU?</h3>
+                <p class="text-xs opacity-90 mb-3">Buat akun dan kumpulkan voucher loyalti.</p>
+                <button type="button" onclick="document.getElementById('auth-box-wrapper').classList.add('active')" class="px-5 py-2 rounded-xl border border-current text-xs font-bold hover:bg-white/15">Daftar</button>
+              </div>
+              <div class="toggle-panel toggle-right">
+                <h3 class="font-display text-2xl font-bold mb-1">Sudah Punya Akun?</h3>
+                <p class="text-xs opacity-90 mb-3">Masuk untuk cek voucher dan riwayat.</p>
+                <button type="button" onclick="document.getElementById('auth-box-wrapper').classList.remove('active')" class="px-5 py-2 rounded-xl border border-current text-xs font-bold hover:bg-white/15">Masuk</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. RENTAL PLAYSTATION & BOOKING ENGINE (SEWA DI TEMPAT & DIBAWA PULANG)
+    // =========================================================================
+    function getRentalModeLabel(mode) {
+      if (mode === 'take_home') return 'Dibawa Pulang';
+      if (mode === 'both') return 'Di Tempat / Bawa Pulang';
+      return 'Sewa di Tempat';
+    }
+
+    function renderUnitCard(u) {
+      const isAvail = u.status === 'available';
+      const mode = u.rental_mode || 'in_place';
+      const statusBadge = u.status === 'available'
+        ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Tersedia</span>'
+        : u.status === 'in_use'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Sedang Digunakan</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">Maintenance</span>';
+
+      return `
+        <div class="stagger-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group transition">
+          <div>
+            <div class="relative h-44 overflow-hidden">
+              <img src="${sanitizeUrl(u.image)}" alt="${escapeHTML(u.unit_name)}" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur text-[11px] font-display font-bold text-white border border-white/20">
+                  ${escapeHTML(u.console_type)}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur text-[10px] font-semibold theme-accent-text border border-white/20">
+                  ${escapeHTML(getRentalModeLabel(mode))}
+                </span>
+              </div>
+              <div class="absolute top-3 right-3">${statusBadge}</div>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <h3 class="font-display font-bold text-base">${escapeHTML(u.unit_name)}</h3>
+              <p class="text-xs theme-muted-text line-clamp-2">${escapeHTML(u.description)}</p>
+            </div>
+          </div>
+          <div class="p-4 pt-0 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] theme-muted-text block">Tarif per jam</span>
+              <span class="font-display font-bold text-base theme-accent-text">${formatRp(u.hourly_rate)}</span>
+            </div>
+            <button onclick="openUnitBooking('${escapeHTML(u.unit_id)}')" ${u.status === 'maintenance' ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-bold">
+              ${isAvail ? 'Booking' : (u.status === 'maintenance' ? 'Maintenance' : 'Jadwalkan')}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openUnitBooking(unitId) {
+      const unit = (state.publicData.units || []).find(u => u.unit_id === unitId);
+      if (!unit) {
+        showToast("Unit PS tidak ditemukan.", "error");
+        return;
+      }
+      navigate('booking', { unit });
+    }
+
+    function filterRentalMode(mode) {
+      state.selectedRentalMode = mode;
+      renderCurrentPage();
+    }
+
+    function renderRentalPage() {
+      const allUnits = state.publicData.units || [];
+      const units = state.selectedRentalMode === 'ALL'
+        ? allUnits
+        : allUnits.filter(u => {
+            const m = u.rental_mode || 'in_place';
+            return m === state.selectedRentalMode || m === 'both';
+          });
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold">Katalog Unit PlayStation</h1>
+            <p class="text-xs sm:text-sm theme-muted-text">Pilih layanan sewa main di tempat (Lounge) atau paket unit dibawa pulang.</p>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            <button onclick="filterRentalMode('ALL')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${state.selectedRentalMode === 'ALL' ? 'theme-btn-primary' : 'glass-panel theme-muted-text'}">
+              Semua Unit
+            </button>
+            <button onclick="filterRentalMode('in_place')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${state.selectedRentalMode === 'in_place' ? 'theme-btn-primary' : 'glass-panel theme-muted-text'}">
+              Sewa di Tempat
+            </button>
+            <button onclick="filterRentalMode('take_home')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${state.selectedRentalMode === 'take_home' ? 'theme-btn-primary' : 'glass-panel theme-muted-text'}">
+              Sewa Dibawa Pulang
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${units.length === 0
+              ? `<div class="glass-panel p-8 rounded-3xl text-center col-span-full text-sm theme-muted-text">Belum ada unit PlayStation pada kategori sewa ini.</div>`
+              : units.map(u => renderUnitCard(u)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBookingPage() {
+      const units = state.publicData.units || [];
+      const u = state.selectedUnitForBooking || units[0];
+      if (!u) {
+        return `
+          <div class="max-w-xl mx-auto px-4 py-12 text-center glass-panel rounded-3xl mt-8 space-y-4">
+            <p class="text-sm theme-muted-text">Tidak ada unit PlayStation tersedia untuk dibooking.</p>
+            <button onclick="navigate('rental')" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-bold">Kembali ke Katalog</button>
+          </div>
+        `;
+      }
+
+      let packages = [];
+      try {
+        packages = JSON.parse(u.packages_json || '[]');
+      } catch (e) {
+        packages = [];
+      }
+
+      const unitMode = u.rental_mode || 'in_place';
+      const defaultMode = unitMode === 'take_home' ? 'take_home' : 'in_place';
+      const todayWib = getTodayWibIsoDate();
+      const unitSchedules = (state.publicData.publicSchedule || []).filter(s => s.unit_id === u.unit_id);
+
+      return `
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <button onclick="navigate('rental')" class="text-xs font-semibold flex items-center gap-1.5 theme-accent-text">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar Unit
+          </button>
+
+          <div class="glass-panel rounded-3xl overflow-hidden">
+            <img src="${sanitizeUrl(u.image)}" alt="${escapeHTML(u.unit_name)}" class="w-full h-48 sm:h-60 object-cover">
+            <div class="p-6 space-y-6">
+              <div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-bold theme-accent-text">${escapeHTML(u.console_type)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-semibold">${escapeHTML(getRentalModeLabel(unitMode))}</span>
+                </div>
+                <h1 class="font-display text-2xl font-bold mt-2">${escapeHTML(u.unit_name)}</h1>
+                <p class="text-xs sm:text-sm theme-muted-text mt-1">${escapeHTML(u.description)}</p>
+              </div>
+
+              ${unitSchedules.length > 0 ? `
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+                  <div class="text-xs font-bold text-amber-300">Jadwal Sudah Terbooking pada Unit Ini:</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${unitSchedules.map(sc => `
+                      <span class="px-2.5 py-1 rounded-lg bg-black/40 text-[11px] font-mono">
+                        ${escapeHTML(sc.booking_date)} • ${escapeHTML(sc.start_time)} (${escapeHTML(sc.duration_hours)} jam)
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <form onsubmit="submitBookingForm(event, '${escapeHTML(u.unit_id)}', ${Number(u.hourly_rate)})" class="space-y-4">
+                <div>
+                  <label for="bk-rental-mode" class="text-xs font-semibold">Jenis Layanan Sewa</label>
+                  <select id="bk-rental-mode" onchange="toggleTakeHomeFields()" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
+                    ${unitMode !== 'take_home' ? `<option value="in_place" ${defaultMode === 'in_place' ? 'selected' : ''}>Sewa di Tempat (Main di Lounge PSKU)</option>` : ''}
+                    ${unitMode !== 'in_place' ? `<option value="take_home" ${defaultMode === 'take_home' ? 'selected' : ''}>Sewa Dibawa Pulang (Bawa Unit ke Rumah)</option>` : ''}
+                  </select>
+                </div>
+
+                <div id="bk-takehome-wrapper" class="${defaultMode === 'take_home' ? '' : 'hidden'} p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
+                  <label for="bk-delivery-address" class="text-xs font-semibold theme-accent-text">Alamat Lengkap & Jaminan (Wajib untuk Dibawa Pulang)</label>
+                  <textarea id="bk-delivery-address" rows="2" placeholder="Masukkan alamat lengkap pengantaran / penjemputan serta jenis kartu identitas jaminan (KTP/SIM)" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm"></textarea>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="bk-date" class="text-xs font-semibold">Tanggal Mulai Sewa (WIB)</label>
+                    <input type="date" id="bk-date" value="${todayWib}" min="${todayWib}" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                  </div>
+                  <div>
+                    <label for="bk-time" class="text-xs font-semibold">Jam Mulai (WIB)</label>
+                    <input type="time" id="bk-time" value="19:00" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="bk-package" class="text-xs font-semibold">Pilih Paket / Tarif</label>
+                  <select id="bk-package" onchange="recalcBookingPrice(${Number(u.hourly_rate)})" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
+                    <option value="hourly">Reguler Per Jam (${formatRp(u.hourly_rate)} / jam)</option>
+                    ${packages.map((pkg, idx) => `
+                      <option value="pkg_${idx}" data-hours="${Number(pkg.hours)}" data-price="${Number(pkg.price)}">
+                        ${escapeHTML(pkg.name)} (${Number(pkg.hours)} Jam — ${formatRp(pkg.price)})
+                      </option>
+                    `).join('')}
+                  </select>
+                </div>
+
+                <div id="bk-hours-wrapper">
+                  <label for="bk-hours" class="text-xs font-semibold">Durasi Sewa (Jam)</label>
+                  <input type="number" id="bk-hours" min="1" max="72" value="2" oninput="recalcBookingPrice(${Number(u.hourly_rate)})" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                </div>
+
+                <div>
+                  <label for="bk-notes" class="text-xs font-semibold">Catatan Tambahan (Opsional)</label>
+                  <input type="text" id="bk-notes" placeholder="Contoh: Siapkan game EA FC 26 & Tekken 8" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs theme-muted-text block">Estimasi Total Biaya</span>
+                    <span id="bk-total-display" class="font-display font-bold text-xl theme-accent-text">${formatRp(Number(u.hourly_rate) * 2)}</span>
+                  </div>
+                  <span class="text-[11px] text-emerald-300 font-semibold">+1 Bonus Voucher</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl theme-btn-primary font-bold text-sm shadow-lg">
+                  Konfirmasi Booking Sekarang
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTakeHomeFields() {
+      const modeEl = document.getElementById('bk-rental-mode');
+      const wrap = document.getElementById('bk-takehome-wrapper');
+      if (!modeEl || !wrap) return;
+      if (modeEl.value === 'take_home') {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function recalcBookingPrice(hourlyRate) {
+      const sel = document.getElementById('bk-package');
+      const hoursInput = document.getElementById('bk-hours');
+      const hoursWrapper = document.getElementById('bk-hours-wrapper');
+      let total = 0;
+
+      if (sel.value === 'hourly') {
+        hoursWrapper.style.display = 'block';
+        total = hourlyRate * (Math.max(1, Number(hoursInput.value) || 1));
+      } else {
+        hoursWrapper.style.display = 'none';
+        const opt = sel.options[sel.selectedIndex];
+        hoursInput.value = opt.dataset.hours;
+        total = Number(opt.dataset.price);
+      }
+      document.getElementById('bk-total-display').textContent = formatRp(total);
+      return total;
+    }
+
+    async function submitBookingForm(e, unitId, hourlyRate) {
+      e.preventDefault();
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+
+      try {
+        const sel = document.getElementById('bk-package');
+        const packageIndex = sel.value === 'hourly' ? -1 : Number(sel.value.replace('pkg_', ''));
+        const rentalMode = document.getElementById('bk-rental-mode').value;
+        const deliveryAddress = document.getElementById('bk-delivery-address').value.trim();
+
+        if (rentalMode === 'take_home' && !deliveryAddress) {
+          showToast("Harap isi alamat lengkap & jaminan untuk sewa dibawa pulang.", "error");
+          return;
+        }
+
+        const res = await apiCall({
+          action: 'createBooking',
+          unit_id: unitId,
+          rental_mode: rentalMode,
+          delivery_address: deliveryAddress,
+          booking_date: document.getElementById('bk-date').value,
+          start_time: document.getElementById('bk-time').value,
+          duration_hours: Number(document.getElementById('bk-hours').value),
+          package_index: packageIndex,
+          notes: document.getElementById('bk-notes').value
+        });
+
+        if (res.status === 'success') {
+          showToast(res.message, 'success');
+          const pub = await apiCall({ action: 'getPublicData' }, false);
+          if (pub.status === 'success') state.publicData = pub;
+          navigate('profile');
+        } else {
+          showToast(res.message, 'error');
+        }
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    // =========================================================================
+    // 10. WARMIE & BEVERAGE ORDERING + CART
+    // =========================================================================
+    function renderProductCard(p) {
+      const available = p.status === 'available';
+      return `
+        <div class="stagger-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group transition">
+          <div>
+            <div class="relative h-36 sm:h-44 overflow-hidden">
+              <img src="${sanitizeUrl(p.image)}" alt="${escapeHTML(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${!available ? 'grayscale opacity-50' : ''}">
+              ${p.badge ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full theme-btn-primary text-[10px] font-bold shadow">${escapeHTML(p.badge)}</span>` : ''}
+              ${!available ? `<span class="absolute inset-0 bg-black/65 flex items-center justify-center font-display font-bold text-xs text-rose-400 uppercase tracking-widest">Habis</span>` : ''}
+            </div>
+            <div class="p-4 space-y-1">
+              <h3 class="font-display font-bold text-sm sm:text-base line-clamp-1">${escapeHTML(p.name)}</h3>
+              <p class="text-[11px] sm:text-xs theme-muted-text line-clamp-2">${escapeHTML(p.description)}</p>
+            </div>
+          </div>
+
+          <div class="p-4 pt-0 flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-sm sm:text-base theme-accent-text">${formatRp(p.price)}</span>
+            <button onclick='addToCart("${escapeHTML(p.prod_id)}")' aria-label="Tambah ${escapeHTML(p.name)}" ${!available ? 'disabled' : ''} class="p-2.5 rounded-xl theme-btn-primary">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMenuPage() {
+      const cats = state.publicData.categories || [];
+      const prods = state.publicData.products || [];
+      const filtered = state.selectedCategory === 'ALL'
+        ? prods
+        : prods.filter(p => p.cat_id === state.selectedCategory);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold">Warmie & Beverage Bar</h1>
+              <p class="text-xs sm:text-sm theme-muted-text">Pesan langsung dari sofa gaming-mu, langsung kami antar ke unit!</p>
+            </div>
+            <button onclick="navigate('cart')" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-bold flex items-center gap-2 w-fit">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>Keranjang (${state.cart.reduce((a, b) => a + b.qty, 0)})</span>
+            </button>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto pb-2">
+            <button onclick="filterCategory('ALL')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${state.selectedCategory === 'ALL' ? 'theme-btn-primary' : 'glass-panel theme-muted-text'}">
+              Semua Menu
+            </button>
+            ${cats.map(c => `
+              <button onclick="filterCategory('${escapeHTML(c.cat_id)}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${state.selectedCategory === c.cat_id ? 'theme-btn-primary' : 'glass-panel theme-muted-text'}">
+                ${escapeHTML(c.name)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            ${filtered.map(p => renderProductCard(p)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function filterCategory(catId) {
+      state.selectedCategory = catId;
+      renderCurrentPage();
+    }
+
+    function addToCart(prodId) {
+      const prod = state.publicData.products.find(p => p.prod_id === prodId);
+      if (!prod) return;
+
+      const existing = state.cart.find(c => c.prod_id === prodId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ prod_id: prod.prod_id, name: prod.name, price: Number(prod.price), image: prod.image, qty: 1 });
+
+      saveCart();
+      showToast(`${prod.name} ditambahkan ke keranjang!`, 'success');
+    }
+
+    function updateCartQty(prodId, delta) {
+      const idx = state.cart.findIndex(c => c.prod_id === prodId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart();
+      renderCurrentPage();
+    }
+
+    function saveCart() {
+      localStorage.setItem('psku_cart', JSON.stringify(state.cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById('cart-badge');
+      if (!badge) return;
+      const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCartPage() {
+      const subtotal = state.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <h1 class="font-display text-2xl sm:text-3xl font-bold">Keranjang & Checkout</h1>
+
+          ${state.cart.length === 0 ? `
+            <div class="glass-panel rounded-3xl p-12 text-center space-y-4">
+              <i data-lucide="shopping-bag" class="w-12 h-12 theme-muted-text mx-auto"></i>
+              <p class="theme-muted-text">Keranjang pesanan Warmie & minumanmu masih kosong.</p>
+              <button onclick="navigate('menu')" class="px-6 py-3 rounded-xl theme-btn-primary text-sm font-bold">Jelajahi Menu</button>
+            </div>
+          ` : `
+            <div class="grid md:grid-cols-12 gap-6">
+              <div class="md:col-span-7 space-y-3">
+                ${state.cart.map(item => `
+                  <div class="glass-panel p-4 rounded-2xl flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <img src="${sanitizeUrl(item.image)}" alt="${escapeHTML(item.name)}" class="w-14 h-14 rounded-xl object-cover">
+                      <div>
+                        <h4 class="font-bold text-sm">${escapeHTML(item.name)}</h4>
+                        <span class="text-xs theme-accent-text font-semibold">${formatRp(item.price)}</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="updateCartQty('${escapeHTML(item.prod_id)}', -1)" aria-label="Kurangi jumlah" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">-</button>
+                      <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                      <button onclick="updateCartQty('${escapeHTML(item.prod_id)}', 1)" aria-label="Tambah jumlah" class="w-7 h-7 rounded-lg theme-btn-primary flex items-center justify-center font-bold">+</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="md:col-span-5 glass-panel p-6 rounded-3xl space-y-4 h-fit">
+                <h3 class="font-display font-bold text-lg">Detail Pengantaran</h3>
+                <div>
+                  <label for="ord-location" class="text-xs theme-muted-text">Lokasi Unit / Nomor Meja</label>
+                  <input type="text" id="ord-location" placeholder="Contoh: VIP Room 01 / Meja 4" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                </div>
+                <div>
+                  <label for="ord-promo" class="text-xs theme-muted-text">Kode Promo (Opsional)</label>
+                  <input type="text" id="ord-promo" placeholder="Masukkan kode promo" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm uppercase">
+                </div>
+                <div>
+                  <label for="ord-notes" class="text-xs theme-muted-text">Catatan Pedas / Es</label>
+                  <input type="text" id="ord-notes" placeholder="Contoh: Warmie pedas sedang, es sedikit" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex justify-between items-center">
+                  <span class="text-sm theme-muted-text">Subtotal</span>
+                  <span class="font-display font-bold text-xl">${formatRp(subtotal)}</span>
+                </div>
+                ${subtotal >= 25000 ? `<p class="text-[11px] text-emerald-300">Belanja minimal Rp 25.000 otomatis mendapat +1 Voucher Loyalti (menunggu validasi Admin)!</p>` : ''}
+
+                <button onclick="submitOrder()" class="w-full py-3.5 rounded-xl theme-btn-primary font-bold text-sm shadow-lg">
+                  Kirim Pesanan Sekarang
+                </button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    async function submitOrder() {
+      if (!state.user) {
+        showToast("Login terlebih dahulu untuk mengirim pesanan.", "info");
+        navigate('auth');
+        return;
+      }
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+
+      try {
+        const res = await apiCall({
+          action: 'createOrder',
+          items: state.cart.map(i => ({ prod_id: i.prod_id, qty: i.qty })),
+          table_or_unit: document.getElementById('ord-location').value || 'Lounge',
+          promo_code: document.getElementById('ord-promo').value,
+          notes: document.getElementById('ord-notes').value
+        });
+
+        if (res.status === 'success') {
+          state.cart = [];
+          saveCart();
+          showToast(res.message, 'success');
+          navigate('profile');
+        } else {
+          showToast(res.message, 'error');
+        }
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    // =========================================================================
+    // 11. SISTEM VOUCHER & QR VERIFIKASI BACKEND (ANTI PEMALSUAN)
+    // =========================================================================
+    function buildSecureQrTokenPayload(cd, user) {
+      const validList = (cd && cd.vouchers ? cd.vouchers : []).filter(v => v.status === 'validated');
+      const count = validList.length;
+      const ownerName = (user && user.name) ? user.name : 'Tanpa Akun';
+      const ownerId = (user && user.user_id) ? user.user_id : '';
+      const bundleCodes = validList.slice(0, 10).map(v => v.code);
+
+      // QR berisi identitas & kode voucher unik saja; jumlah sah dihitung oleh backend dari database
+      const qrToken = JSON.stringify({
+        platform: 'PSKU-VOUCHER-VERIFY',
+        user_id: ownerId,
+        voucher_codes: bundleCodes
+      });
+      return { count, ownerName, ownerId, bundleCodes, qrToken };
+    }
+
+    let activeQrScanner = null;
+    function openQrScannerModal() {
+      if (!state.user || state.user.role !== 'admin') {
+        showToast("Fitur Scan & Validasi QR Voucher khusus untuk Admin.", "error");
+        return;
+      }
+
+      openModal("Scan QR Voucher Pelanggan (Verifikasi Server)", `
+        <div class="space-y-4">
+          <div class="p-3 rounded-xl bg-white/10 border border-white/20 text-xs theme-muted-text">
+            Arahkan kamera ke QR Code 10 Voucher milik pelanggan, atau masukkan ID User / Kode QR. Sistem akan memverifikasi jumlah voucher sah langsung dari database.
+          </div>
+
+          <div id="qr-reader-box" class="w-full rounded-2xl overflow-hidden bg-black/50 border border-white/15"></div>
+
+          <form onsubmit="handleVerifyScannedQr(event)" class="space-y-2.5 pt-1">
+            <label for="manual-qr-input" class="text-xs font-semibold">Data QR Code / User ID Pelanggan</label>
+            <input type="text" id="manual-qr-input" placeholder='Tempel hasil scan QR atau USR-XXXXXXXX...' required class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs">
+            <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold text-xs">
+              Verifikasi Keaslian Voucher di Server
+            </button>
+          </form>
+
+          <div id="qr-verify-result-box"></div>
+        </div>
+      `);
+
+      if (typeof Html5Qrcode !== 'undefined') {
+        setTimeout(() => {
+          const box = document.getElementById('qr-reader-box');
+          if (!box) return;
+          activeQrScanner = new Html5Qrcode("qr-reader-box");
+          activeQrScanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 200, height: 200 } },
+            (decodedText) => {
+              const inp = document.getElementById('manual-qr-input');
+              if (inp) inp.value = decodedText;
+              verifyQrVoucherWithBackend(decodedText);
+            },
+            () => {}
+          ).catch(() => {
+            box.innerHTML = `<div class="p-3 text-[11px] theme-muted-text text-center">Kamera tidak tersedia: gunakan kolom input di bawah untuk memverifikasi kode QR / User ID.</div>`;
+          });
+        }, 80);
+      }
+    }
+
+    function handleVerifyScannedQr(e) {
+      e.preventDefault();
+      const raw = document.getElementById('manual-qr-input').value.trim();
+      verifyQrVoucherWithBackend(raw);
+    }
+
+    async function verifyQrVoucherWithBackend(rawText) {
+      if (!rawText) return;
+      const res = await apiCall({
+        action: 'adminVerifyQrBundle',
+        qr_payload: rawText
+      }, true);
+
+      const resultBox = document.getElementById('qr-verify-result-box');
+      if (res.status === 'success') {
+        const eligible = res.eligible;
+        showToast(res.message, eligible ? 'success' : 'error');
+        if (resultBox) {
+          resultBox.innerHTML = `
+            <div class="p-4 rounded-2xl border ${eligible ? 'border-emerald-500/50 bg-emerald-950/60' : 'border-rose-500/50 bg-rose-950/60'} space-y-2 text-xs">
+              <div class="font-bold text-sm">${escapeHTML(res.owner_name)} (${escapeHTML(res.user_id)})</div>
+              <div>Voucher Tervalidasi Sah di Database: <strong>${Number(res.validated_count)} / ${Number(res.required_count)}</strong></div>
+              <div class="font-semibold ${eligible ? 'text-emerald-300' : 'text-rose-300'}">${escapeHTML(res.message)}</div>
+              ${eligible ? `
+                <button type="button" onclick="closeModal(); state.adminTab='rewards'; navigate('admin');" class="mt-2 w-full py-2.5 rounded-xl theme-btn-primary font-bold text-xs">
+                  Buka Panel Penukaran Hadiah
+                </button>
+              ` : ''}
+            </div>
+          `;
+        }
+      } else {
+        showToast(res.message || "QR Code tidak valid.", 'error');
+      }
+    }
+
+    function renderVoucherPage() {
+      const cd = state.customerData || { validVouchersCount: 0, vouchers: [], redemptions: [] };
+      const rewards = state.publicData.rewards || [];
+      const target = Number(state.publicData.settings.voucher_target_default) || 10;
+      const validCount = cd.validVouchersCount || 0;
+      const pct = Math.min(100, Math.round((validCount / target) * 100));
+      const bundle = buildSecureQrTokenPayload(cd, state.user);
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="grid md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-7 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold theme-accent-text">LOYALTY REWARD PROGRAM</span>
+                <h1 class="font-display text-2xl sm:text-4xl font-extrabold">
+                  Saldo Voucher Tervalidasi: <span class="theme-accent-text">${validCount} / ${target}</span>
+                </h1>
+                <p class="text-xs sm:text-sm theme-muted-text">
+                  Kumpulkan ${target} voucher yang sudah divalidasi Admin untuk menukarkan hadiah gratis main PS5 atau paket Warmie!
+                </p>
+
+                <div class="space-y-1.5">
+                  <div class="w-full h-4 rounded-full bg-black/40 border border-white/15 overflow-hidden p-0.5">
+                    <div class="h-full rounded-full transition-all duration-700" style="width: ${pct}%; background-color: var(--accent-primary);"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] theme-muted-text">
+                    <span>${validCount} Tervalidasi</span>
+                    <span>Target: ${target} Voucher</span>
+                  </div>
+                </div>
+
+                ${validCount >= target ? `
+                  <div class="p-4 rounded-2xl bg-white/10 border border-white/25 flex flex-col sm:flex-row items-center gap-4">
+                    <div id="voucher-page-qr" class="p-2.5 bg-white rounded-2xl shrink-0"></div>
+                    <div class="space-y-1 text-center sm:text-left">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Kartu QR Penukaran Terverifikasi</span>
+                      <div class="font-display font-bold text-base">${escapeHTML(bundle.ownerName)}</div>
+                      <div class="text-[11px] theme-muted-text font-mono">${escapeHTML(bundle.bundleCodes.join(' • '))}</div>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl bg-white/5 border border-white/15 text-xs theme-muted-text">
+                    Kartu QR Penukaran akan aktif otomatis setelah Anda memiliki <strong>${target} voucher tervalidasi</strong> (${validCount}/${target}).
+                  </div>
+                `}
+              </div>
+
+              <div class="md:col-span-5 glass-panel p-5 rounded-2xl space-y-3">
+                <h3 class="font-display font-bold text-base">Punya Kode Voucher Fisik / Promo?</h3>
+                <p class="text-xs theme-muted-text">Masukkan kode voucher dari kasir untuk ditambahkan ke akunmu.</p>
+                <form onsubmit="handleClaimCode(event)" class="flex gap-2">
+                  <label for="claim-vch-code" class="sr-only">Kode Voucher</label>
+                  <input type="text" id="claim-vch-code" required placeholder="PSKU-XXXXXX" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm uppercase">
+                  <button type="submit" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-bold">Klaim</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h2 class="font-display text-2xl font-bold">Katalog Penukaran Hadiah</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${rewards.map(r => {
+                const reqV = Number(r.vouchers_required) || 10;
+                const canRedeem = validCount >= reqV && Number(r.stock) > 0;
+                return `
+                  <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                      <img src="${sanitizeUrl(r.image)}" alt="${escapeHTML(r.name)}" class="w-full h-40 object-cover">
+                      <div class="p-5 space-y-2">
+                        <div class="flex justify-between items-center">
+                          <span class="px-2.5 py-0.5 rounded-full bg-white/10 theme-accent-text text-xs font-bold">${reqV} Voucher</span>
+                          <span class="text-xs theme-muted-text">Stok: ${Number(r.stock)}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg">${escapeHTML(r.name)}</h3>
+                        <p class="text-xs theme-muted-text">${escapeHTML(r.description)}</p>
+                        <p class="text-[11px] theme-muted-text italic">S&K: ${escapeHTML(r.terms)}</p>
+                      </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                      <button onclick="handleRedeemReward('${escapeHTML(r.reward_id)}')" ${!canRedeem ? 'disabled' : ''} class="w-full py-3 rounded-xl font-bold text-xs ${canRedeem ? 'theme-btn-primary shadow-lg' : 'bg-white/5 theme-muted-text cursor-not-allowed'}">
+                        ${canRedeem ? 'Tukarkan Sekarang' : `Butuh ${reqV} Voucher Tervalidasi`}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass-panel p-5 rounded-3xl space-y-3">
+              <h3 class="font-display font-bold text-lg">Riwayat Voucher Saya</h3>
+              <div class="space-y-2 max-h-72 overflow-y-auto">
+                ${(cd.vouchers || []).length === 0 ? `<p class="text-xs theme-muted-text">Belum ada voucher.</p>` : cd.vouchers.map(v => `
+                  <div class="p-3 rounded-xl bg-white/5 flex items-center justify-between text-xs">
+                    <div>
+                      <span class="font-mono font-bold theme-accent-text">${escapeHTML(v.code)}</span>
+                      <span class="block text-[11px] theme-muted-text">${escapeHTML(v.source)}</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full font-semibold ${v.status === 'validated' ? 'bg-emerald-500/20 text-emerald-300' : v.status === 'redeemed' ? 'bg-purple-500/20 text-purple-300' : 'bg-amber-500/20 text-amber-300'}">
+                      ${escapeHTML(v.status)}
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-panel p-5 rounded-3xl space-y-3">
+              <h3 class="font-display font-bold text-lg">Riwayat Penukaran Hadiah</h3>
+              <div class="space-y-2 max-h-72 overflow-y-auto">
+                ${(cd.redemptions || []).length === 0 ? `<p class="text-xs theme-muted-text">Belum ada penukaran hadiah.</p>` : cd.redemptions.map(rd => `
+                  <div class="p-3 rounded-xl bg-white/5 flex items-center justify-between text-xs">
+                    <div>
+                      <span class="font-bold">${escapeHTML(rd.reward_name)}</span>
+                      <span class="block text-[11px] theme-muted-text">${Number(rd.vouchers_used_count)} Voucher digunakan</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full font-semibold ${rd.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : rd.status === 'rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">
+                      ${escapeHTML(rd.status)}
+                    </span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleClaimCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('claim-vch-code').value;
+      const res = await apiCall({ action: 'claimVoucherCode', code });
+      if (res.status === 'success') {
+        showToast(res.message, 'success');
+        await loadCustomerData(true);
+        renderCurrentPage();
+      } else {
+        showToast(res.message, 'error');
+      }
+    }
+
+    function renderVoucherBundleQrIfReady() {
+      if (state.currentPage !== 'voucher' || typeof QRCode === 'undefined') return;
+      const target = Number(state.publicData.settings.voucher_target_default) || 10;
+      const bundle = buildSecureQrTokenPayload(state.customerData, state.user);
+      const el = document.getElementById('voucher-page-qr');
+      if (bundle.count >= target && el) {
+        el.innerHTML = '';
+        new QRCode(el, { text: bundle.qrToken, width: 112, height: 112 });
+      }
+    }
+
+    async function handleRedeemReward(rewardId) {
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      try {
+        const res = await apiCall({ action: 'requestRedemption', reward_id: rewardId });
+        if (res.status === 'success') {
+          showToast(res.message, 'success');
+          await loadCustomerData(true);
+          renderCurrentPage();
+        } else {
+          showToast(res.message, 'error');
+        }
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    // =========================================================================
+    // 12. CUSTOMER DASHBOARD (PROFILE, BOOKINGS, ORDERS, TRANSACTIONS)
+    // =========================================================================
+    function renderCustomerDashboardPage() {
+      const u = state.user;
+      const cd = state.customerData || { bookings: [], orders: [], transactions: [], validVouchersCount: 0 };
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          <div class="glass-panel rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+              <img src="${sanitizeUrl(u.avatar)}" alt="${escapeHTML(u.name)}" class="w-16 h-16 rounded-2xl bg-slate-800 border border-white/25">
+              <div>
+                <h1 class="font-display text-2xl font-bold">${escapeHTML(u.name)}</h1>
+                <p class="text-xs theme-muted-text">${escapeHTML(u.email)} • ${escapeHTML(u.phone || '-')}</p>
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-white/10 theme-accent-text text-[11px] font-bold uppercase">${escapeHTML(u.role)}</span>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button onclick="openEditProfileModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Edit Profil</button>
+              <button onclick="navigate('voucher')" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-bold">
+                ${cd.validVouchersCount}/10 Voucher
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="glass-panel p-4 rounded-2xl">
+              <span class="text-xs theme-muted-text">Total Booking</span>
+              <p class="font-display text-2xl font-bold mt-1">${cd.bookings.length}</p>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl">
+              <span class="text-xs theme-muted-text">Pesanan Warmie</span>
+              <p class="font-display text-2xl font-bold mt-1">${cd.orders.length}</p>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl">
+              <span class="text-xs theme-muted-text">Voucher Valid</span>
+              <p class="font-display text-2xl font-bold theme-accent-text mt-1">${cd.validVouchersCount}</p>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl">
+              <span class="text-xs theme-muted-text">Total Transaksi</span>
+              <p class="font-display text-2xl font-bold text-emerald-300 mt-1">${cd.transactions.length}</p>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                <i data-lucide="gamepad-2" class="w-5 h-5 theme-accent-text"></i> Riwayat Booking Rental
+              </h3>
+              <div class="space-y-3 max-h-80 overflow-y-auto">
+                ${cd.bookings.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada riwayat booking.</p>` : cd.bookings.map(b => `
+                  <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div class="flex justify-between items-center gap-2">
+                      <span class="font-bold text-sm">${escapeHTML(b.unit_name)}</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10">${escapeHTML(getRentalModeLabel(b.rental_mode))}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 theme-accent-text uppercase">${escapeHTML(b.status)}</span>
+                      </div>
+                    </div>
+                    <p class="text-xs theme-muted-text">${escapeHTML(b.booking_date)} • Jam ${escapeHTML(b.start_time)} - ${escapeHTML(b.end_time)} WIB (${Number(b.duration_hours)} Jam)</p>
+                    ${b.delivery_address ? `<p class="text-[11px] theme-muted-text">Alamat/Jaminan: ${escapeHTML(b.delivery_address)}</p>` : ''}
+                    <p class="text-xs font-bold text-emerald-300">${formatRp(b.total_price)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                <i data-lucide="utensils" class="w-5 h-5 theme-accent-text"></i> Riwayat Pesanan Warmie & Minuman
+              </h3>
+              <div class="space-y-3 max-h-80 overflow-y-auto">
+                ${cd.orders.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada pesanan makanan/minuman.</p>` : cd.orders.map(o => {
+                  let items = [];
+                  try { items = JSON.parse(o.items_json); } catch (e) {}
+                  return `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+                      <div class="flex justify-between items-center">
+                        <span class="font-mono text-xs theme-muted-text">${escapeHTML(o.order_id)} (${escapeHTML(o.table_or_unit)})</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 theme-accent-text">${escapeHTML(o.status)}</span>
+                      </div>
+                      <p class="text-xs">${escapeHTML(items.map(i => `${i.qty}x ${i.name}`).join(', '))}</p>
+                      <p class="text-xs font-bold text-emerald-300">${formatRp(o.total_price)}</p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditProfileModal() {
+      const u = state.user;
+      openModal("Edit Profil Akun", `
+        <form onsubmit="submitUpdateProfile(event)" class="space-y-4">
+          <div>
+            <label for="ep-name" class="text-xs theme-muted-text">Nama Lengkap</label>
+            <input type="text" id="ep-name" value="${escapeHTML(u.name)}" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20">
+          </div>
+          <div>
+            <label for="ep-phone" class="text-xs theme-muted-text">Nomor WhatsApp</label>
+            <input type="tel" id="ep-phone" value="${escapeHTML(u.phone || '')}" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20">
+          </div>
+          <div>
+            <label for="ep-avatar" class="text-xs theme-muted-text">URL Foto Avatar</label>
+            <input type="url" id="ep-avatar" value="${escapeHTML(u.avatar || '')}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20">
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold">Simpan Perubahan</button>
+        </form>
+      `);
+    }
+
+    async function submitUpdateProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('ep-name').value.trim();
+      const phone = document.getElementById('ep-phone').value.trim();
+      const avatar = document.getElementById('ep-avatar').value.trim();
+
+      const res = await apiCall({ action: 'updateProfile', name, phone, avatar });
+      if (res.status === 'success') {
+        state.user.name = name;
+        state.user.phone = phone;
+        if (avatar) state.user.avatar = avatar;
+        closeModal();
+        updateAuthUI();
+        renderCurrentPage();
+        showToast(res.message, 'success');
+      } else {
+        showToast(res.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // 13. ADMIN DASHBOARD — FULL CONTROL CENTER
+    // =========================================================================
+    function renderAdminDashboardPage() {
+      const ad = state.adminData || { users: [], bookings: [], orders: [], transactions: [], vouchers: [], rewards: [], redemptions: [], logs: [] };
+      const pd = state.publicData;
+
+      const tabs = [
+        { id: 'overview', label: 'Overview & Laporan' },
+        { id: 'bookings', label: `Booking (${ad.bookings.length})` },
+        { id: 'orders', label: `Pesanan (${ad.orders.length})` },
+        { id: 'vouchers', label: `Validasi Voucher (${ad.vouchers.filter(v => v.status === 'pending').length})` },
+        { id: 'rewards', label: `Reward & Penukaran (${ad.redemptions.filter(r => r.status === 'pending').length})` },
+        { id: 'units', label: 'Unit PS & Harga' },
+        { id: 'products', label: 'Warmie & Minuman' },
+        { id: 'users', label: 'Customer & Role' },
+        { id: 'settings', label: 'Konten & Pengaturan' },
+        { id: 'logs', label: 'Log Aktivitas' }
+      ];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold theme-accent-text uppercase tracking-widest">Master Control Panel</span>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold">PSKU Admin Command Center</h1>
+            </div>
+            <button onclick="refreshAllAdmin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold flex items-center gap-2 w-fit">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronisasi Data
+            </button>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto pb-2">
+            ${tabs.map(t => `
+              <button onclick="switchAdminTab('${t.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${state.adminTab === t.id ? 'theme-btn-primary shadow-lg' : 'glass-panel theme-muted-text'}">
+                ${escapeHTML(t.label)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="admin-module-body">
+            ${renderAdminTabContent(state.adminTab, ad, pd)}
+          </div>
+        </div>
+      `;
+    }
+
+    function switchAdminTab(tabId) {
+      state.adminTab = tabId;
+      renderCurrentPage();
+    }
+
+    async function refreshAllAdmin() {
+      const pub = await apiCall({ action: 'getPublicData' }, false);
+      if (pub.status === 'success') state.publicData = pub;
+      await loadAdminData(true);
+      renderCurrentPage();
+      showToast("Data Admin berhasil disinkronkan.", "success");
+    }
+
+    function renderAdminTabContent(tab, ad, pd) {
+      if (tab === 'overview') {
+        const totalRevenue = ad.transactions.filter(t => t.status === 'paid').reduce((s, t) => s + Number(t.amount), 0);
+        const pendingRevenue = ad.transactions.filter(t => t.status === 'pending').reduce((s, t) => s + Number(t.amount), 0);
+        return `
+          <div class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="glass-panel p-5 rounded-3xl">
+                <span class="text-xs theme-muted-text">Pendapatan Lunas</span>
+                <p class="font-display text-2xl font-extrabold text-emerald-300 mt-1">${formatRp(totalRevenue)}</p>
+              </div>
+              <div class="glass-panel p-5 rounded-3xl">
+                <span class="text-xs theme-muted-text">Menunggu Pembayaran</span>
+                <p class="font-display text-2xl font-extrabold text-amber-300 mt-1">${formatRp(pendingRevenue)}</p>
+              </div>
+              <div class="glass-panel p-5 rounded-3xl">
+                <span class="text-xs theme-muted-text">Total Akun</span>
+                <p class="font-display text-2xl font-extrabold mt-1">${ad.users.length}</p>
+              </div>
+              <div class="glass-panel p-5 rounded-3xl">
+                <span class="text-xs theme-muted-text">Voucher Validated</span>
+                <p class="font-display text-2xl font-extrabold theme-accent-text mt-1">${ad.vouchers.filter(v => v.status === 'validated').length}</p>
+              </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <h3 class="font-display font-bold text-lg">Laporan Transaksi Terbaru</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="theme-muted-text border-b border-white/10">
+                    <tr><th class="pb-3">ID TRX</th><th class="pb-3">Tipe</th><th class="pb-3">Ref ID</th><th class="pb-3">Nominal</th><th class="pb-3">Status</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/5">
+                    ${ad.transactions.slice(0, 15).map(t => `
+                      <tr>
+                        <td class="py-3 font-mono">${escapeHTML(t.trx_id)}</td>
+                        <td class="py-3">${escapeHTML(t.ref_type)}</td>
+                        <td class="py-3 font-mono">${escapeHTML(t.ref_id)}</td>
+                        <td class="py-3 font-bold">${formatRp(t.amount)}</td>
+                        <td class="py-3"><span class="px-2 py-0.5 rounded bg-white/10">${escapeHTML(t.status)}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'bookings') {
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4">
+            <h3 class="font-display font-bold text-lg">Manajemen Jadwal & Booking PS</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="theme-muted-text border-b border-white/10">
+                  <tr><th class="pb-3">Customer</th><th class="pb-3">Unit</th><th class="pb-3">Jadwal</th><th class="pb-3">Total</th><th class="pb-3">Status</th><th class="pb-3">Aksi</th></tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${ad.bookings.map(b => `
+                    <tr>
+                      <td class="py-3 font-bold">${escapeHTML(b.user_name)}</td>
+                      <td class="py-3">
+                        <div>${escapeHTML(b.unit_name)}</div>
+                        <span class="text-[10px] theme-accent-text">${escapeHTML(getRentalModeLabel(b.rental_mode))}</span>
+                        ${b.delivery_address ? `<div class="text-[10px] theme-muted-text">${escapeHTML(b.delivery_address)}</div>` : ''}
+                      </td>
+                      <td class="py-3">${escapeHTML(b.booking_date)} (${escapeHTML(b.start_time)}-${escapeHTML(b.end_time)})</td>
+                      <td class="py-3 text-emerald-300 font-bold">${formatRp(b.total_price)}</td>
+                      <td class="py-3 uppercase font-bold theme-accent-text">${escapeHTML(b.status)}</td>
+                      <td class="py-3">
+                        <select onchange="adminChangeBooking('${escapeHTML(b.booking_id)}', this.value)" class="bg-slate-900 border border-white/20 rounded-lg px-2 py-1 text-white">
+                          ${['pending', 'active', 'completed', 'cancelled'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'orders') {
+        const statuses = ["Menunggu konfirmasi", "Diterima", "Sedang diproses", "Siap diambil / diantar", "Selesai", "Dibatalkan"];
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4">
+            <h3 class="font-display font-bold text-lg">Manajemen Pesanan Warmie & Minuman</h3>
+            <div class="space-y-3">
+              ${ad.orders.map(o => {
+                let items = [];
+                try { items = JSON.parse(o.items_json); } catch (e) {}
+                return `
+                  <div class="p-4 rounded-2xl bg-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-sm">${escapeHTML(o.user_name)}</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-white/10 theme-accent-text">${escapeHTML(o.table_or_unit)}</span>
+                      </div>
+                      <p class="text-xs theme-muted-text">${escapeHTML(items.map(i => `${i.qty}x ${i.name}`).join(', '))}</p>
+                      ${o.notes ? `<p class="text-[11px] text-amber-300">Catatan: ${escapeHTML(o.notes)}</p>` : ''}
+                      <p class="text-xs font-bold text-emerald-300">${formatRp(o.total_price)}</p>
+                    </div>
+                    <select onchange="adminChangeOrder('${escapeHTML(o.order_id)}', this.value)" class="bg-slate-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white">
+                      ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'vouchers') {
+        return `
+          <div class="space-y-6">
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">Terbitkan / Berikan Voucher ke Customer</h3>
+                <button onclick="openQrScannerModal()" class="px-3.5 py-2 rounded-xl theme-btn-primary text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="qr-code" class="w-4 h-4"></i> Scan QR Customer
+                </button>
+              </div>
+              <form onsubmit="adminCreateVouchers(event)" class="grid sm:grid-cols-4 gap-3">
+                <select id="adm-vch-user" class="bg-slate-900 border border-white/20 rounded-xl px-3 py-2.5 text-xs text-white">
+                  <option value="">-- Generate Kode Bebas --</option>
+                  ${ad.users.map(u => `<option value="${escapeHTML(u.user_id)}">${escapeHTML(u.name)} (${escapeHTML(u.email)})</option>`).join('')}
+                </select>
+                <input type="number" id="adm-vch-qty" min="1" max="20" value="1" placeholder="Jumlah" class="bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-xs">
+                <input type="text" id="adm-vch-src" value="Bonus Kasir PSKU" placeholder="Keterangan" class="bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-xs">
+                <button type="submit" class="rounded-xl theme-btn-primary font-bold text-xs py-2.5">Buat Voucher</button>
+              </form>
+            </div>
+
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <h3 class="font-display font-bold text-lg">Validasi Voucher Customer</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="theme-muted-text border-b border-white/10">
+                    <tr><th class="pb-3">Kode</th><th class="pb-3">Customer</th><th class="pb-3">Sumber</th><th class="pb-3">Status</th><th class="pb-3">Aksi</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/5">
+                    ${ad.vouchers.map(v => `
+                      <tr>
+                        <td class="py-3 font-mono font-bold theme-accent-text">${escapeHTML(v.code)}</td>
+                        <td class="py-3">${escapeHTML(v.user_name)}</td>
+                        <td class="py-3 theme-muted-text">${escapeHTML(v.source)}</td>
+                        <td class="py-3 font-bold">${escapeHTML(v.status)}</td>
+                        <td class="py-3 flex gap-2">
+                          ${v.status === 'pending' ? `
+                            <button onclick="adminValidateVch('${escapeHTML(v.voucher_id)}', 'validated')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Validasi</button>
+                            <button onclick="adminValidateVch('${escapeHTML(v.voucher_id)}', 'rejected')" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold">Tolak</button>
+                          ` : `<span class="theme-muted-text">${escapeHTML(v.validated_by || '-')}</span>`}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'rewards') {
+        return `
+          <div class="space-y-6">
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <h3 class="font-display font-bold text-lg">Permintaan Penukaran Hadiah</h3>
+              <div class="space-y-3">
+                ${ad.redemptions.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada permintaan penukaran.</p>` : ad.redemptions.map(r => `
+                  <div class="p-4 rounded-2xl bg-white/5 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="font-bold text-sm">${escapeHTML(r.user_name)} — ${escapeHTML(r.reward_name)}</p>
+                      <p class="text-xs theme-muted-text">Menggunakan ${Number(r.vouchers_used_count)} Voucher • Status: <strong>${escapeHTML(r.status)}</strong></p>
+                    </div>
+                    ${r.status === 'pending' ? `
+                      <div class="flex gap-2">
+                        <button onclick="adminDecideRedeem('${escapeHTML(r.redemption_id)}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Setujui</button>
+                        <button onclick="adminDecideRedeem('${escapeHTML(r.redemption_id)}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Tolak</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="font-display font-bold text-lg">Daftar Hadiah Penukaran</h3>
+                <button onclick="openRewardModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">+ Tambah Hadiah</button>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${pd.rewards.map(rw => `
+                  <div class="p-4 rounded-2xl bg-white/5 flex justify-between items-center gap-3">
+                    <div>
+                      <h4 class="font-bold text-sm">${escapeHTML(rw.name)}</h4>
+                      <p class="text-xs theme-accent-text">${Number(rw.vouchers_required)} Voucher • Stok: ${Number(rw.stock)}</p>
+                    </div>
+                    <button onclick="adminDeleteItem('Rewards', 'reward_id', '${escapeHTML(rw.reward_id)}')" aria-label="Hapus Hadiah" class="p-2 rounded-lg bg-rose-500/20 text-rose-300"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'units') {
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-display font-bold text-lg">Manajemen Unit PlayStation</h3>
+              <button onclick="openUnitModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">+ Tambah Unit PS</button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${pd.units.map(u => `
+                <div class="p-4 rounded-2xl bg-white/5 space-y-2">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold theme-accent-text">${escapeHTML(u.console_type)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-white/10">${escapeHTML(getRentalModeLabel(u.rental_mode))}</span>
+                      </div>
+                      <h4 class="font-bold text-sm mt-0.5">${escapeHTML(u.unit_name)}</h4>
+                      <p class="text-xs text-emerald-300 font-bold">${formatRp(u.hourly_rate)}/jam</p>
+                    </div>
+                    <div class="flex gap-1">
+                      <button onclick='openUnitModal(${JSON.stringify(u).replace(/'/g, "&apos;")})' aria-label="Edit Unit" class="p-2 rounded-lg bg-white/10"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                      <button onclick="adminDeleteItem('PS_Units', 'unit_id', '${escapeHTML(u.unit_id)}')" aria-label="Hapus Unit" class="p-2 rounded-lg bg-rose-500/20 text-rose-300"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'products') {
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h3 class="font-display font-bold text-lg">Manajemen Produk Warmie & Minuman</h3>
+              <div class="flex gap-2">
+                <button onclick="openCategoryModal()" class="px-3 py-2 rounded-xl bg-white/10 text-xs font-bold">+ Kategori</button>
+                <button onclick="openProductModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">+ Tambah Produk</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${pd.products.map(p => `
+                <div class="p-4 rounded-2xl bg-white/5 flex justify-between items-center gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="${sanitizeUrl(p.image)}" alt="${escapeHTML(p.name)}" class="w-12 h-12 rounded-xl object-cover">
+                    <div>
+                      <h4 class="font-bold text-xs">${escapeHTML(p.name)}</h4>
+                      <p class="text-xs theme-accent-text font-bold">${formatRp(p.price)}</p>
+                      <span class="text-[10px] ${p.status === 'available' ? 'text-emerald-300' : 'text-rose-300'}">${escapeHTML(p.status)}</span>
+                    </div>
+                  </div>
+                  <div class="flex gap-1">
+                    <button onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&apos;")})' aria-label="Edit Produk" class="p-2 rounded-lg bg-white/10"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                    <button onclick="adminDeleteItem('Products', 'prod_id', '${escapeHTML(p.prod_id)}')" aria-label="Hapus Produk" class="p-2 rounded-lg bg-rose-500/20 text-rose-300"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'users') {
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4">
+            <h3 class="font-display font-bold text-lg">Manajemen Customer & Hak Akses</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="theme-muted-text border-b border-white/10">
+                  <tr><th class="pb-3">Nama</th><th class="pb-3">Email & HP</th><th class="pb-3">Role</th><th class="pb-3">Status</th></tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${ad.users.map(u => `
+                    <tr>
+                      <td class="py-3 font-bold">${escapeHTML(u.name)}</td>
+                      <td class="py-3">${escapeHTML(u.email)}<br><span class="theme-muted-text">${escapeHTML(u.phone)}</span></td>
+                      <td class="py-3">
+                        <select onchange="adminChangeUser('${escapeHTML(u.user_id)}', this.value, '${escapeHTML(u.status)}')" class="bg-slate-900 border border-white/20 rounded-lg px-2 py-1 text-white">
+                          <option value="customer" ${u.role === 'customer' ? 'selected' : ''}>customer</option>
+                          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>admin</option>
+                        </select>
+                      </td>
+                      <td class="py-3">
+                        <select onchange="adminChangeUser('${escapeHTML(u.user_id)}', '${escapeHTML(u.role)}', this.value)" class="bg-slate-900 border border-white/20 rounded-lg px-2 py-1 text-white">
+                          <option value="active" ${u.status === 'active' ? 'selected' : ''}>active</option>
+                          <option value="suspended" ${u.status === 'suspended' ? 'selected' : ''}>suspended</option>
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'settings') {
+        const s = pd.settings || {};
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4 max-w-2xl">
+            <h3 class="font-display font-bold text-lg">Pengaturan Konten, Branding & Sistem</h3>
+            <form onsubmit="adminSaveAppSettings(event)" class="space-y-4">
+              <div>
+                <label for="set-app-name" class="text-xs theme-muted-text">Nama Aplikasi</label>
+                <input type="text" id="set-app-name" value="${escapeHTML(s.app_name || 'PSKU')}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+              </div>
+              <div>
+                <label for="set-hero-title" class="text-xs theme-muted-text">Judul Hero Landing Page</label>
+                <input type="text" id="set-hero-title" value="${escapeHTML(s.hero_title || '')}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+              </div>
+              <div>
+                <label for="set-hero-sub" class="text-xs theme-muted-text">Subjudul Hero</label>
+                <textarea id="set-hero-sub" rows="2" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">${escapeHTML(s.hero_subtitle || '')}</textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="set-vch-target" class="text-xs theme-muted-text">Target Voucher Penukaran</label>
+                  <input type="number" id="set-vch-target" value="${Number(s.voucher_target_default || 10)}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                </div>
+                <div>
+                  <label for="set-footer" class="text-xs theme-muted-text">Footer Credit</label>
+                  <input type="text" id="set-footer" value="${escapeHTML(s.footer_credit || 'SIFA')}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                </div>
+              </div>
+              <div>
+                <label for="set-address" class="text-xs theme-muted-text">Alamat Bisnis</label>
+                <input type="text" id="set-address" value="${escapeHTML(s.address || '')}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-xl theme-btn-primary font-bold text-sm">Simpan Semua Pengaturan</button>
+            </form>
+          </div>
+        `;
+      }
+
+      if (tab === 'logs') {
+        return `
+          <div class="glass-panel p-6 rounded-3xl space-y-4">
+            <h3 class="font-display font-bold text-lg">Audit Log Aktivitas Sistem (WIB)</h3>
+            <div class="space-y-2 max-h-96 overflow-y-auto font-mono text-[11px]">
+              ${ad.logs.map(l => `
+                <div class="p-3 rounded-xl bg-white/5 flex justify-between gap-4">
+                  <span><strong class="theme-accent-text">[${escapeHTML(l.actor_role)}]</strong> ${escapeHTML(l.action)} -> ${escapeHTML(l.target)}</span>
+                  <span class="theme-muted-text shrink-0">${escapeHTML(l.timestamp)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 14. ADMIN ACTION HANDLERS & MODALS
+    // =========================================================================
+    async function adminChangeBooking(bookingId, status) {
+      const res = await apiCall({ action: 'adminUpdateBookingStatus', booking_id: bookingId, status });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    async function adminChangeOrder(orderId, status) {
+      const res = await apiCall({ action: 'adminUpdateOrderStatus', order_id: orderId, status });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    async function adminCreateVouchers(e) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'adminIssueVoucher',
+        user_id: document.getElementById('adm-vch-user').value,
+        count: document.getElementById('adm-vch-qty').value,
+        source: document.getElementById('adm-vch-src').value
+      });
+      if (res.status === 'success') {
+        showToast(`${res.message} Kode: ${(res.codes || []).join(', ')}`, 'success');
+        await refreshAllAdmin();
+      } else showToast(res.message, 'error');
+    }
+
+    async function adminValidateVch(voucherId, decision) {
+      const res = await apiCall({ action: 'adminValidateVoucher', voucher_id: voucherId, decision });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    async function adminDecideRedeem(redemptionId, decision) {
+      const res = await apiCall({ action: 'adminProcessRedemption', redemption_id: redemptionId, decision });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    async function adminChangeUser(userId, role, status) {
+      const res = await apiCall({ action: 'adminUpdateUser', user_id: userId, role, status });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    async function adminDeleteItem(sheetName, idColumn, idValue) {
+      const res = await apiCall({ action: 'adminDeleteRow', sheetName, idColumn, idValue });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    function openUnitModal(u = {}) {
+      openModal(u.unit_id ? "Edit Unit PS" : "Tambah Unit PS Baru", `
+        <form onsubmit="submitUnitModal(event, '${escapeHTML(u.unit_id || '')}')" class="space-y-3">
+          <input type="text" id="mu-type" value="${escapeHTML(u.console_type || 'PS5')}" placeholder="Tipe Konsol (PS5 / PS4 / PS3)" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="text" id="mu-name" value="${escapeHTML(u.unit_name || '')}" placeholder="Nama Unit (cth: VIP Room 01)" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <select id="mu-rental-mode" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+            <option value="in_place" ${(u.rental_mode || 'in_place') === 'in_place' ? 'selected' : ''}>Sewa di Tempat (Lounge)</option>
+            <option value="take_home" ${u.rental_mode === 'take_home' ? 'selected' : ''}>Sewa Dibawa Pulang</option>
+            <option value="both" ${u.rental_mode === 'both' ? 'selected' : ''}>Bisa di Tempat & Dibawa Pulang</option>
+          </select>
+          <textarea id="mu-desc" placeholder="Deskripsi fasilitas unit" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">${escapeHTML(u.description || '')}</textarea>
+          <input type="number" id="mu-rate" value="${Number(u.hourly_rate || 20000)}" placeholder="Harga per jam" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="url" id="mu-img" value="${escapeHTML(u.image || 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80')}" placeholder="URL Foto Unit" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <select id="mu-status" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+            <option value="available" ${u.status === 'available' ? 'selected' : ''}>Tersedia</option>
+            <option value="in_use" ${u.status === 'in_use' ? 'selected' : ''}>Sedang Digunakan</option>
+            <option value="maintenance" ${u.status === 'maintenance' ? 'selected' : ''}>Maintenance</option>
+          </select>
+          <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold">Simpan Unit PS</button>
+        </form>
+      `);
+    }
+
+    async function submitUnitModal(e, unitId) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'adminSaveUnit',
+        unit_id: unitId,
+        console_type: document.getElementById('mu-type').value,
+        unit_name: document.getElementById('mu-name').value,
+        rental_mode: document.getElementById('mu-rental-mode').value,
+        description: document.getElementById('mu-desc').value,
+        hourly_rate: document.getElementById('mu-rate').value,
+        image: document.getElementById('mu-img').value,
+        status: document.getElementById('mu-status').value
+      });
+      closeModal();
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    function openProductModal(p = {}) {
+      const cats = state.publicData.categories || [];
+      openModal(p.prod_id ? "Edit Produk" : "Tambah Produk Warmie / Minuman", `
+        <form onsubmit="submitProductModal(event, '${escapeHTML(p.prod_id || '')}')" class="space-y-3">
+          <select id="mp-cat" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+            ${cats.map(c => `<option value="${escapeHTML(c.cat_id)}" ${p.cat_id === c.cat_id ? 'selected' : ''}>${escapeHTML(c.name)}</option>`).join('')}
+          </select>
+          <input type="text" id="mp-name" value="${escapeHTML(p.name || '')}" placeholder="Nama Menu" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <textarea id="mp-desc" placeholder="Deskripsi menu" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">${escapeHTML(p.description || '')}</textarea>
+          <input type="number" id="mp-price" value="${Number(p.price || 15000)}" placeholder="Harga (Rp)" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="url" id="mp-img" value="${escapeHTML(p.image || 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=600&q=80')}" placeholder="URL Foto Produk" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="text" id="mp-badge" value="${escapeHTML(p.badge || '')}" placeholder="Label (cth: Best Seller / Rekomendasi)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <select id="mp-status" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+            <option value="available" ${p.status === 'available' ? 'selected' : ''}>Tersedia</option>
+            <option value="out_of_stock" ${p.status === 'out_of_stock' ? 'selected' : ''}>Habis</option>
+          </select>
+          <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold">Simpan Produk</button>
+        </form>
+      `);
+    }
+
+    async function submitProductModal(e, prodId) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'adminSaveProduct',
+        prod_id: prodId,
+        cat_id: document.getElementById('mp-cat').value,
+        name: document.getElementById('mp-name').value,
+        description: document.getElementById('mp-desc').value,
+        price: document.getElementById('mp-price').value,
+        image: document.getElementById('mp-img').value,
+        badge: document.getElementById('mp-badge').value,
+        status: document.getElementById('mp-status').value
+      });
+      closeModal();
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    function openCategoryModal() {
+      openModal("Tambah Kategori Menu", `
+        <form onsubmit="submitCategoryModal(event)" class="space-y-3">
+          <input type="text" id="mc-name" placeholder="Nama Kategori Baru" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <select id="mc-type" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white">
+            <option value="food">Makanan</option>
+            <option value="drink">Minuman</option>
+          </select>
+          <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold">Simpan Kategori</button>
+        </form>
+      `);
+    }
+
+    async function submitCategoryModal(e) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'adminSaveCategory',
+        name: document.getElementById('mc-name').value,
+        type: document.getElementById('mc-type').value
+      });
+      closeModal();
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    function openRewardModal() {
+      openModal("Tambah Hadiah Penukaran Voucher", `
+        <form onsubmit="submitRewardModal(event)" class="space-y-3">
+          <input type="text" id="mr-name" placeholder="Nama Hadiah (cth: Gratis Rental PS5 3 Jam)" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <textarea id="mr-desc" placeholder="Deskripsi hadiah" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20"></textarea>
+          <input type="number" id="mr-req" value="10" min="1" placeholder="Jumlah Voucher Dibutuhkan" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="number" id="mr-stock" value="25" min="1" placeholder="Stok Hadiah" required class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="url" id="mr-img" value="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=600&q=80" placeholder="URL Foto Hadiah" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <input type="text" id="mr-terms" value="Berlaku setiap hari." placeholder="Syarat & Ketentuan" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20">
+          <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold">Simpan Hadiah</button>
+        </form>
+      `);
+    }
+
+    async function submitRewardModal(e) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'adminSaveReward',
+        name: document.getElementById('mr-name').value,
+        description: document.getElementById('mr-desc').value,
+        vouchers_required: document.getElementById('mr-req').value,
+        stock: document.getElementById('mr-stock').value,
+        image: document.getElementById('mr-img').value,
+        terms: document.getElementById('mr-terms').value
+      });
+      closeModal();
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
+    async function adminSaveAppSettings(e) {
+      e.preventDefault();
+      const res = await apiCall({
+        action: 'adminSaveSettings',
+        settings: {
+          app_name: document.getElementById('set-app-name').value,
+          hero_title: document.getElementById('set-hero-title').value,
+          hero_subtitle: document.getElementById('set-hero-sub').value,
+          voucher_target_default: document.getElementById('set-vch-target').value,
+          footer_credit: document.getElementById('set-footer').value,
+          address: document.getElementById('set-address').value
+        }
+      });
+      showToast(res.message, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+      applyBrandingSettings();
+    }
+
+    // START APP ON LOAD
+    window.addEventListener('DOMContentLoaded', bootstrapApp);
+  </script>
+</body>
+</html>
