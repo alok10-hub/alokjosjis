@@ -6,6 +6,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="https://cdn.phototourl.com/anon/2026-12-15-58cff362-1138-4e7d-bde4-7e185f602669.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-12-15-58cff362-1138-4e7d-bde4-7e185f602669.jpg" />
   <title>PSKU — Next-Gen PlayStation Rental, Warmie & Beverage Lounge</title>
 
   <!-- Fonts: Space Grotesk & Plus Jakarta Sans -->
@@ -188,15 +190,15 @@
     }
 
     /* =========================================================================
-       SLIDING AUTH FORM BOX
+       SLIDING AUTH FORM BOX (PAS LAYAR HP & DESKTOP)
        ========================================================================= */
     .auth-container {
       position: relative;
       width: 100%;
       max-width: 880px;
-      min-height: 560px;
+      height: 540px;
       background: var(--bg-base);
-      border-radius: 30px;
+      border-radius: 28px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       border: 1px solid var(--surface-border);
@@ -212,7 +214,7 @@
       align-items: center;
       color: #1e293b;
       text-align: center;
-      padding: 36px;
+      padding: 32px;
       z-index: 1;
       transition: .6s ease-in-out 1.2s, visibility 0s 1s;
     }
@@ -261,7 +263,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 32px;
+      padding: 28px;
       text-align: center;
       z-index: 2;
       transition: .6s ease-in-out;
@@ -289,55 +291,57 @@
 
     @media screen and (max-width: 768px) {
       .auth-container {
-        min-height: 620px;
+        height: calc(100dvh - 180px);
+        min-height: 430px;
+        max-height: 520px;
         border-radius: 22px;
       }
       .form-box {
         bottom: 0;
         width: 100%;
-        height: 74%;
-        padding: 18px 16px;
-        align-items: flex-start;
+        height: 75%;
+        padding: 12px 14px;
+        align-items: center;
         overflow-y: auto;
       }
       .auth-container.active .form-box {
         right: 0;
-        bottom: 26%;
+        bottom: 25%;
       }
       .toggle-box::before {
         left: 0;
-        top: -270%;
+        top: -275%;
         width: 100%;
         height: 300%;
         border-radius: 20vw;
       }
       .auth-container.active .toggle-box::before {
         left: 0;
-        top: 74%;
+        top: 75%;
       }
       .toggle-panel {
         width: 100%;
-        height: 26%;
-        padding: 12px 16px;
+        height: 25%;
+        padding: 8px 14px;
       }
       .toggle-panel h3 {
-        font-size: 1.25rem;
-        margin-bottom: 0.25rem;
+        font-size: 1.05rem;
+        margin-bottom: 0.1rem;
       }
       .toggle-panel p {
-        font-size: 0.7rem;
-        margin-bottom: 0.5rem;
+        font-size: 0.68rem;
+        margin-bottom: 0.35rem;
       }
       .toggle-panel.toggle-left {
         top: 0;
       }
       .auth-container.active .toggle-panel.toggle-left {
         left: 0;
-        top: -26%;
+        top: -25%;
       }
       .toggle-panel.toggle-right {
         right: 0;
-        bottom: -26%;
+        bottom: -25%;
       }
       .auth-container.active .toggle-panel.toggle-right {
         bottom: 0;
@@ -414,6 +418,86 @@
       background: rgba(148, 163, 184, 0.4);
       border-radius: 999px;
     }
+
+    /* =========================================================================
+       KARTU VOUCHER KOTAK 3x5 CM + WATERMARK PSKU
+       ========================================================================= */
+    .voucher-card-3x5 {
+      width: 3cm;
+      height: 5cm;
+      position: relative;
+      background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1.5px dashed #1e293b;
+      border-radius: 6px;
+      padding: 6px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      user-select: all;
+      flex-shrink: 0;
+    }
+
+    .voucher-card-3x5 .voucher-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transform: rotate(-32deg);
+      opacity: 0.11;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: 0.12em;
+      color: #0f172a;
+      white-space: nowrap;
+      z-index: 0;
+    }
+
+    .voucher-card-3x5 .voucher-qr-box {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 3px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-vouchers-area,
+      #printable-vouchers-area * {
+        visibility: visible !important;
+      }
+      #printable-vouchers-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding: 10mm !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6mm !important;
+        z-index: 99999 !important;
+      }
+      .voucher-card-3x5 {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
   </style>
 </head>
 
@@ -447,9 +531,7 @@
     <div class="max-w-md sm:max-w-7xl mx-auto px-3.5 sm:px-6 py-2 flex flex-col gap-1.5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('landing')">
-          <div class="w-9 h-9 rounded-xl theme-btn-primary flex items-center justify-center font-display font-extrabold text-lg shadow">
-            P
-          </div>
+          <img src="https://cdn.phototourl.com/anon/2026-12-15-58cff362-1138-4e7d-bde4-7e185f602669.jpg" alt="Logo PSKU" class="w-9 h-9 rounded-xl object-cover border border-white/25 shadow">
           <div>
             <span id="brand-name-header" class="font-display font-bold text-lg sm:text-xl tracking-tight">PSKU</span>
             <span class="hidden sm:inline-block ml-2 text-[10px] px-2 py-0.5 rounded-full bg-white/10 border border-white/20 uppercase tracking-widest">Lounge & Warmindo</span>
@@ -457,6 +539,12 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <!-- Notification Permission & Status Button -->
+          <button id="notif-permission-btn" onclick="requestBrowserNotificationPermission(true)" aria-label="Izin Notifikasi HP" title="Aktifkan Notifikasi HP (Google / Chrome)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition relative">
+            <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span id="notif-status-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-400"></span>
+          </button>
+
           <!-- Theme Switcher Button -->
           <button onclick="openThemeSwitcherModal()" aria-label="Ubah Warna Tema" title="Ubah Warna Tema" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition">
             <i data-lucide="palette" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -483,13 +571,15 @@
           <i data-lucide="clock" class="w-3.5 h-3.5 theme-accent-text shrink-0"></i>
           <span id="wib-realtime-clock" aria-live="polite" class="font-mono tracking-tight">Memuat waktu WIB...</span>
         </div>
-        <span id="api-connection-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10">WIB • Asia/Jakarta</span>
+        <button id="wib-notif-banner-btn" type="button" onclick="requestBrowserNotificationPermission(true)" class="text-[10px] sm:text-[11px] font-semibold underline theme-accent-text">
+          Izin Notif HP
+        </button>
       </div>
     </div>
   </header>
 
   <!-- MAIN APPLICATION CONTAINER -->
-  <main id="app-root" class="flex-1 w-full max-w-md sm:max-w-7xl mx-auto pb-28">
+  <main id="app-root" class="flex-1 w-full max-w-md sm:max-w-7xl mx-auto pb-24">
     <!-- Dynamic Views Rendered Here -->
   </main>
 
@@ -517,6 +607,7 @@
   <footer class="app-footer pt-8 pb-28 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs theme-muted-text">
       <div class="flex items-center gap-2">
+        <img src="https://cdn.phototourl.com/anon/2026-12-15-58cff362-1138-4e7d-bde4-7e185f602669.jpg" alt="Logo PSKU" class="w-5 h-5 rounded object-cover border border-white/20">
         <span class="font-display font-bold text-base" style="color: var(--text-main);">PSKU</span>
         <span>•</span>
         <span id="footer-address">Next-Gen PlayStation Rental & Warmindo Lounge</span>
@@ -529,27 +620,35 @@
   </footer>
 
   <!-- =========================================================================
-       FRONTEND JAVASCRIPT ENGINE (AUDITED & HARDENED)
+       FRONTEND JAVASCRIPT ENGINE
        ========================================================================= -->
   <script>
     /**
      * =========================================================================
-     * KONFIGURASI DEPLOYMENT UNTUK GITHUB PAGES
-     * Tempelkan URL Web App Google Apps Script dan URL Google Sheet Anda di bawah ini.
+     * KONFIGURASI SPREADSHEET / WEB APP APPS SCRIPT & LOGO
      * =========================================================================
      */
-    const CONFIG = {
-      API_URL: "https://script.google.com/macros/s/AKfycbxjzaktqEl1ezoRYeHZnW8XkE1bKpgEBsSHSUpbkr-7pBZPzOlPSn66INGATLCuVav4/exec",
-      SPREADSHEET_URL: "https://script.google.com/macros/s/AKfycbxjzaktqEl1ezoRYeHZnW8XkE1bKpgEBsSHSUpbkr-7pBZPzOlPSn66INGATLCuVav4/exec"
-    };
+    const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbysYBcbQJCqKpvlfoWgcHXe7-xtbM5jXLkXjwCTSQ1hGCJLND0VF_ZzpdcMxTXnI36Y/exec";
+    const PSKU_LOGO_URL = "https://cdn.phototourl.com/anon/2026-12-15-58cff362-1138-4e7d-bde4-7e185f602669.jpg";
+
+    // PEMBACAAN SESI PERSISTEN (TIDAK PERLU LOGIN ULANG SAAT MASUK WEB LAGI)
+    const savedToken = localStorage.getItem('psku_token') || null;
+    let savedUser = null;
+    try {
+      const rawUser = localStorage.getItem('psku_user');
+      if (rawUser) savedUser = JSON.parse(rawUser);
+    } catch (e) {
+      savedUser = null;
+    }
 
     // GLOBAL APPLICATION STATE
     const state = {
-      currentPage: 'auth',
+      currentPage: savedToken && savedUser ? (savedUser.role === 'admin' ? 'admin' : 'landing') : 'auth',
       theme: localStorage.getItem('psku_theme') || 'glass-clear',
-      user: null,
-      token: sessionStorage.getItem('psku_token') || null,
+      user: savedUser,
+      token: savedToken,
       isSubmitting: false,
+      notifiedIds: JSON.parse(localStorage.getItem('psku_notified_ids') || '[]'),
       publicData: {
         settings: {
           app_name: 'PSKU',
@@ -575,6 +674,18 @@
       selectedUnitForBooking: null
     };
 
+    function persistAuthSession(token, user) {
+      state.token = token;
+      state.user = user;
+      if (token && user) {
+        localStorage.setItem('psku_token', token);
+        localStorage.setItem('psku_user', JSON.stringify(user));
+      } else {
+        localStorage.removeItem('psku_token');
+        localStorage.removeItem('psku_user');
+      }
+    }
+
     // =========================================================================
     // 1. KEAMANAN & SANITASI XSS
     // =========================================================================
@@ -588,17 +699,269 @@
         .replace(/'/g, '&#39;');
     }
 
-    function sanitizeUrl(url, fallback = 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80') {
+    function sanitizeUrl(url, fallback = PSKU_LOGO_URL) {
       if (!url) return fallback;
       const trimmed = String(url).trim();
       if (/^https?:\/\//i.test(trimmed)) return escapeHTML(trimmed);
       return fallback;
     }
 
-    function isApiConfigured() {
-      return CONFIG.API_URL &&
-        !CONFIG.API_URL.includes("TEMPEL_URL_WEB_APP") &&
-        /^https:\/\/script\.google\.com\//i.test(CONFIG.API_URL.trim());
+    function isSpreadsheetConfigured() {
+      return SPREADSHEET_URL &&
+        !SPREADSHEET_URL.includes("...") &&
+        /^https:\/\/(docs\.google\.com\/spreadsheets|script\.google\.com)\//i.test(SPREADSHEET_URL.trim());
+    }
+
+    // =========================================================================
+    // 1B. NOTIFIKASI LAYAR HP (CHROME / GOOGLE / SERVICE WORKER + POLLING)
+    // =========================================================================
+    let serviceWorkerReg = null;
+    let notificationPollTimer = null;
+
+    function markNotifiedKey(key) {
+      if (!state.notifiedIds.includes(key)) {
+        state.notifiedIds.push(key);
+        if (state.notifiedIds.length > 300) {
+          state.notifiedIds = state.notifiedIds.slice(-300);
+        }
+        localStorage.setItem('psku_notified_ids', JSON.stringify(state.notifiedIds));
+      }
+    }
+
+    function hasNotifiedKey(key) {
+      return state.notifiedIds.includes(key);
+    }
+
+    async function registerServiceWorkerForDeviceNotif() {
+      if (!('serviceWorker' in navigator)) return null;
+      try {
+        // Daftarkan Service Worker via Blob URL agar tetap berfungsi meski tanpa file terpisah
+        const swCode = `
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('notificationclick', (event) => {
+            event.notification.close();
+            event.waitUntil(
+              clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+                for (const client of clientList) {
+                  if ('focus' in client) return client.focus();
+                }
+                if (clients.openWindow) return clients.openWindow('./');
+              })
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        serviceWorkerReg = await navigator.serviceWorker.register(swUrl);
+        return serviceWorkerReg;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateNotificationPermissionBadge() {
+      const dot = document.getElementById('notif-status-dot');
+      const bannerBtn = document.getElementById('wib-notif-banner-btn');
+      if (!('Notification' in window)) {
+        if (bannerBtn) bannerBtn.textContent = 'Notif Tidak Didukung';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        if (dot) dot.classList.remove('hidden');
+        if (bannerBtn) bannerBtn.textContent = 'Notif HP Aktif ✓';
+      } else if (Notification.permission === 'denied') {
+        if (dot) dot.classList.add('hidden');
+        if (bannerBtn) bannerBtn.textContent = 'Notif Diblokir (Buka Izin Chrome)';
+      } else {
+        if (dot) dot.classList.add('hidden');
+        if (bannerBtn) bannerBtn.textContent = 'Izinkan Notif HP';
+      }
+    }
+
+    async function requestBrowserNotificationPermission(showFeedback = true) {
+      if (!('Notification' in window)) {
+        if (showFeedback) {
+          showToast("Browser/perangkat ini tidak mendukung notifikasi sistem.", "error");
+        }
+        return 'unsupported';
+      }
+
+      if (Notification.permission === 'granted') {
+        await registerServiceWorkerForDeviceNotif();
+        updateNotificationPermissionBadge();
+        if (showFeedback) {
+          showToast("Izin notifikasi HP (Chrome/Google) sudah aktif!", "success");
+          triggerDeviceNotification("PSKU Notifikasi Aktif", "Anda akan menerima notifikasi pesanan & status langsung di layar HP.", "psku-perm-test");
+        }
+        return 'granted';
+      }
+
+      if (Notification.permission === 'denied') {
+        updateNotificationPermissionBadge();
+        if (showFeedback) {
+          showToast("Izin notifikasi diblokir di browser. Buka Pengaturan Situs / Chrome -> Notifikasi -> Izinkan.", "error");
+        }
+        return 'denied';
+      }
+
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotificationPermissionBadge();
+        if (perm === 'granted') {
+          await registerServiceWorkerForDeviceNotif();
+          if (showFeedback) {
+            showToast("Izin notifikasi HP diberikan! Pesanan & status akan muncul di layar HP.", "success");
+            triggerDeviceNotification("PSKU Notifikasi Aktif", "Notifikasi layar HP telah diaktifkan.", "psku-perm-granted");
+          }
+        } else if (showFeedback) {
+          showToast("Izin notifikasi belum diberikan. Klik Izinkan agar notifikasi muncul di layar HP.", "info");
+        }
+        return perm;
+      } catch (e) {
+        if (showFeedback) {
+          showToast("Gagal meminta izin notifikasi: " + e.message, "error");
+        }
+        return 'error';
+      }
+    }
+
+    async function triggerDeviceNotification(title, body, uniqueKey = '') {
+      if (uniqueKey && hasNotifiedKey(uniqueKey)) return;
+      if (uniqueKey) markNotifiedKey(uniqueKey);
+
+      showToast(`${title}: ${body}`, "info");
+
+      if (!('Notification' in window) || Notification.permission !== 'granted') {
+        return;
+      }
+
+      const options = {
+        body: body,
+        icon: PSKU_LOGO_URL,
+        badge: PSKU_LOGO_URL,
+        vibrate: [200, 100, 200],
+        tag: uniqueKey || ('psku-' + Date.now()),
+        renotify: true
+      };
+
+      try {
+        const reg = serviceWorkerReg || (navigator.serviceWorker ? await navigator.serviceWorker.ready.catch(() => null) : null);
+        if (reg && typeof reg.showNotification === 'function') {
+          await reg.showNotification(title, options);
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        new Notification(title, options);
+      } catch (e) {}
+    }
+
+    function evaluateAndNotifyEvents(prevAdmin, nextAdmin, prevCust, nextCust) {
+      // 1. Untuk Admin: ada pesanan atau booking baru masuk
+      if (state.user && state.user.role === 'admin' && nextAdmin) {
+        const prevOrdersCount = prevAdmin ? (prevAdmin.orders || []).length : null;
+        const nextOrders = nextAdmin.orders || [];
+        if (prevOrdersCount === null) {
+          nextOrders.forEach(o => markNotifiedKey('adm-ord-' + o.order_id));
+        } else if (nextOrders.length > prevOrdersCount) {
+          nextOrders.slice(0, nextOrders.length - prevOrdersCount).forEach(o => {
+            triggerDeviceNotification(
+              "Pesanan Baru Masuk — PSKU",
+              `${o.user_name} memesan (${o.table_or_unit}) senilai ${formatRp(o.total_price)}`,
+              'adm-ord-' + o.order_id
+            );
+          });
+        }
+
+        const prevBookingsCount = prevAdmin ? (prevAdmin.bookings || []).length : null;
+        const nextBookings = nextAdmin.bookings || [];
+        if (prevBookingsCount === null) {
+          nextBookings.forEach(b => markNotifiedKey('adm-bkg-' + b.booking_id));
+        } else if (nextBookings.length > prevBookingsCount) {
+          nextBookings.slice(0, nextBookings.length - prevBookingsCount).forEach(b => {
+            triggerDeviceNotification(
+              "Booking Rental PS Baru — PSKU",
+              `${b.user_name} membooking ${b.unit_name} (${getRentalModeLabel(b.rental_mode)})`,
+              'adm-bkg-' + b.booking_id
+            );
+          });
+        }
+      }
+
+      // 2. Untuk Customer: status pesanan / booking berubah (dimasak, diantar, selesai, dll.)
+      if (state.user && state.user.role !== 'admin' && nextCust) {
+        const prevOrderMap = {};
+        (prevCust ? (prevCust.orders || []) : []).forEach(o => { prevOrderMap[o.order_id] = o.status; });
+        const nextOrders = nextCust.orders || [];
+
+        if (!prevCust) {
+          nextOrders.forEach(o => markNotifiedKey('cust-ord-' + o.order_id + '-' + o.status));
+        } else {
+          nextOrders.forEach(o => {
+            const oldSt = prevOrderMap[o.order_id];
+            if (oldSt && oldSt !== o.status) {
+              triggerDeviceNotification(
+                `Update Pesanan ${o.order_id}`,
+                `Status pesanan Anda sekarang: ${o.status}`,
+                'cust-ord-' + o.order_id + '-' + o.status
+              );
+            } else {
+              markNotifiedKey('cust-ord-' + o.order_id + '-' + o.status);
+            }
+          });
+        }
+
+        const prevBookingMap = {};
+        (prevCust ? (prevCust.bookings || []) : []).forEach(b => { prevBookingMap[b.booking_id] = b.status; });
+        const nextBookings = nextCust.bookings || [];
+
+        if (!prevCust) {
+          nextBookings.forEach(b => markNotifiedKey('cust-bkg-' + b.booking_id + '-' + b.status));
+        } else {
+          nextBookings.forEach(b => {
+            const oldSt = prevBookingMap[b.booking_id];
+            if (oldSt && oldSt !== b.status) {
+              triggerDeviceNotification(
+                `Update Rental PS (${b.unit_name})`,
+                `Status rental/sesi Anda sekarang: ${b.status}`,
+                'cust-bkg-' + b.booking_id + '-' + b.status
+              );
+            } else {
+              markNotifiedKey('cust-bkg-' + b.booking_id + '-' + b.status);
+            }
+          });
+        }
+      }
+    }
+
+    function startBackgroundNotificationPolling() {
+      if (notificationPollTimer) clearInterval(notificationPollTimer);
+      notificationPollTimer = setInterval(async () => {
+        if (!state.user || !state.token || !isSpreadsheetConfigured()) return;
+        if (state.user.role === 'admin') {
+          const prev = state.adminData;
+          const res = await sendRequest({ action: 'getAdminDashboard' }, false);
+          if (res.status === 'success') {
+            state.adminData = res;
+            evaluateAndNotifyEvents(prev, res, null, null);
+            if (state.currentPage === 'admin') renderCurrentPage();
+          }
+        } else {
+          const prev = state.customerData;
+          const res = await sendRequest({ action: 'getCustomerDashboard' }, false);
+          if (res.status === 'success') {
+            state.customerData = res;
+            evaluateAndNotifyEvents(null, null, prev, res);
+            if (state.currentPage === 'profile' || state.currentPage === 'voucher') renderCurrentPage();
+          }
+        }
+      }, 25000);
     }
 
     // =========================================================================
@@ -707,12 +1070,10 @@
       const root = document.getElementById('app-root');
       if (!root || typeof gsap === 'undefined') return;
 
-      // 1. Scramble Decode Text Effect pada judul & label utama
       root.querySelectorAll('h1, .scramble-text').forEach((node, idx) => {
         scrambleDecodeElement(node, 650 + idx * 120);
       });
 
-      // 2. Stagger Spring Entrance untuk kartu, promo, unit PS & menu Warmie
       const staggerTargets = root.querySelectorAll('.glass-panel, .stagger-card');
       if (staggerTargets.length > 0) {
         staggerTargets.forEach(card => card.classList.add('anim-spring'));
@@ -731,7 +1092,6 @@
         );
       }
 
-      // 3. Floating lembut pada kartu promo & elemen hero
       const floatTargets = root.querySelectorAll('.anim-float-target');
       floatTargets.forEach((el, i) => {
         el.classList.add('anim-float');
@@ -850,49 +1210,47 @@
     }
 
     // =========================================================================
-    // 4. API CLIENT KE GOOGLE APPS SCRIPT WEB APP
+    // 4. KONEKSI KE GOOGLE SPREADSHEET
     // =========================================================================
-    async function apiCall(payload, showLoader = true) {
-      if (!isApiConfigured()) {
-        showToast("Konfigurasi CONFIG.API_URL belum diisi dengan URL Web App Google Apps Script.", "error");
-        return { status: "error", message: "CONFIG.API_URL belum dikonfigurasi." };
+    async function sendRequest(payload, showLoader = true) {
+      if (!isSpreadsheetConfigured()) {
+        showToast("URL Spreadsheet belum diisi pada SPREADSHEET_URL.", "error");
+        return { status: "error", message: "SPREADSHEET_URL belum diisi." };
       }
 
       if (showLoader) setLoading(true);
       try {
         const body = JSON.stringify({ ...payload, token: state.token });
-        const response = await fetch(CONFIG.API_URL.trim(), {
+        const response = await fetch(SPREADSHEET_URL.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: body
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}: Gagal menghubungi server.`);
+          throw new Error(`HTTP ${response.status}: Gagal menghubungi Spreadsheet.`);
         }
 
         const rawText = await response.text();
         if (!rawText) {
-          throw new Error("Respons kosong dari server Google Apps Script.");
+          throw new Error("Respons kosong dari Spreadsheet.");
         }
 
         let result;
         try {
           result = JSON.parse(rawText);
         } catch (parseErr) {
-          throw new Error("Format respons server tidak valid (bukan JSON). Pastikan Web App di-deploy dengan akses 'Anyone'.");
+          throw new Error("Format respons Spreadsheet tidak valid.");
         }
 
         if (result.status === "error" && result.message && result.message.includes("UNAUTHORIZED")) {
-          state.user = null;
-          state.token = null;
-          sessionStorage.removeItem('psku_token');
+          persistAuthSession(null, null);
           updateAuthUI();
           navigate('auth');
         }
         return result;
       } catch (err) {
-        showToast("Koneksi API bermasalah: " + err.message, "error");
+        if (showLoader) showToast("Koneksi Spreadsheet bermasalah: " + err.message, "error");
         return { status: "error", message: err.message };
       } finally {
         if (showLoader) setLoading(false);
@@ -904,36 +1262,45 @@
     }
 
     // =========================================================================
-    // 5. BOOTSTRAP & TEMA
+    // 5. BOOTSTRAP & TEMA (PERSISTENT LOGIN + NOTIFIKASI HP)
     // =========================================================================
     async function bootstrapApp() {
       startWibRealtimeClock();
+      updateNotificationPermissionBadge();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        await registerServiceWorkerForDeviceNotif();
+      } else if ('Notification' in window && Notification.permission === 'default') {
+        // Minta izin notifikasi Chrome/Google secara otomatis saat aplikasi dibuka
+        setTimeout(() => {
+          requestBrowserNotificationPermission(false);
+        }, 800);
+      }
+
       applyTheme(state.theme, false);
       initMoodKeyboardNav();
       initSmoothScroll();
       initMotionTrail();
       updateCartBadge();
-      renderBottomNav();
+      updateAuthUI();
+      renderCurrentPage();
 
       const sheetRef = document.getElementById('footer-sheet-ref');
-      if (sheetRef && CONFIG.SPREADSHEET_URL && /^https:\/\/docs\.google\.com\/spreadsheets\//i.test(CONFIG.SPREADSHEET_URL)) {
-        sheetRef.href = CONFIG.SPREADSHEET_URL;
+      if (sheetRef && SPREADSHEET_URL && /^https:\/\/docs\.google\.com\/spreadsheets\//i.test(SPREADSHEET_URL)) {
+        sheetRef.href = SPREADSHEET_URL;
         sheetRef.classList.remove('hidden');
       }
 
-      const connBadge = document.getElementById('api-connection-badge');
-      if (isApiConfigured()) {
-        if (connBadge) connBadge.textContent = "API Terhubung • WIB";
-        const pub = await apiCall({ action: 'getPublicData' }, false);
+      if (isSpreadsheetConfigured()) {
+        const pub = await sendRequest({ action: 'getPublicData' }, false);
         if (pub.status === 'success') {
           state.publicData = pub;
           applyBrandingSettings();
         }
 
         if (state.token) {
-          const authRes = await apiCall({ action: 'verifyToken' }, false);
+          const authRes = await sendRequest({ action: 'verifyToken' }, false);
           if (authRes.status === 'success' && authRes.user) {
-            state.user = authRes.user;
+            persistAuthSession(state.token, authRes.user);
             if (state.currentPage === 'auth') {
               state.currentPage = state.user.role === 'admin' ? 'admin' : 'landing';
             }
@@ -942,19 +1309,19 @@
             } else {
               await loadCustomerData(false);
             }
-          } else {
-            state.token = null;
-            sessionStorage.removeItem('psku_token');
+          } else if (authRes.message && (authRes.message.includes('Session invalid') || authRes.message.includes('UNAUTHORIZED'))) {
+            persistAuthSession(null, null);
             state.currentPage = 'auth';
           }
         } else {
+          persistAuthSession(null, null);
           state.currentPage = 'auth';
         }
       } else {
-        if (connBadge) connBadge.textContent = "API Belum Diatur • WIB";
         state.currentPage = 'auth';
       }
 
+      startBackgroundNotificationPolling();
       updateAuthUI();
       renderCurrentPage();
     }
@@ -1072,11 +1439,10 @@
         const email = document.getElementById('login-email').value.trim();
         const password = document.getElementById('login-password').value;
 
-        const res = await apiCall({ action: 'login', email, password }, true);
+        await requestBrowserNotificationPermission(false);
+        const res = await sendRequest({ action: 'login', email, password }, true);
         if (res.status === 'success' && res.token && res.user) {
-          state.token = res.token;
-          state.user = res.user;
-          sessionStorage.setItem('psku_token', res.token);
+          persistAuthSession(res.token, res.user);
           showToast(`Selamat datang kembali, ${res.user.name}!`, 'success');
           updateAuthUI();
 
@@ -1106,7 +1472,7 @@
         const phone = document.getElementById('reg-phone').value.trim();
         const password = document.getElementById('reg-password').value;
 
-        const res = await apiCall({ action: 'register', name, email, phone, password }, true);
+        const res = await sendRequest({ action: 'register', name, email, phone, password }, true);
         if (res.status === 'success') {
           showToast(res.message, 'success');
           const box = document.getElementById('auth-box-wrapper');
@@ -1122,12 +1488,10 @@
     }
 
     async function handleLogout() {
-      await apiCall({ action: 'logout' }, false);
-      state.user = null;
-      state.token = null;
+      await sendRequest({ action: 'logout' }, false);
+      persistAuthSession(null, null);
       state.customerData = null;
       state.adminData = null;
-      sessionStorage.removeItem('psku_token');
       updateAuthUI();
       showToast("Anda telah keluar dari akun.", "info");
       navigate('auth');
@@ -1171,7 +1535,7 @@
 
     async function handleResetPasswordSubmit(e) {
       e.preventDefault();
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'resetPassword',
         email: document.getElementById('fp-email').value.trim(),
         phone: document.getElementById('fp-phone').value.trim(),
@@ -1189,6 +1553,7 @@
     function updateAuthUI() {
       const area = document.getElementById('header-auth-area');
       renderBottomNav();
+      updateNotificationPermissionBadge();
       if (!area) return;
 
       if (!state.user) {
@@ -1222,10 +1587,7 @@
       if (!navContainer) return;
       const isAdmin = state.user && state.user.role === 'admin';
 
-      const leftItems = isAdmin ? [
-        { id: 'landing', icon: 'home', label: 'Home' },
-        { id: 'rental', icon: 'gamepad-2', label: 'Rental' }
-      ] : [
+      const leftItems = [
         { id: 'landing', icon: 'home', label: 'Home' },
         { id: 'rental', icon: 'gamepad-2', label: 'Rental' }
       ];
@@ -1271,16 +1633,20 @@
     }
 
     async function loadCustomerData(showLoader = true) {
-      const res = await apiCall({ action: 'getCustomerDashboard' }, showLoader);
+      const prev = state.customerData;
+      const res = await sendRequest({ action: 'getCustomerDashboard' }, showLoader);
       if (res.status === 'success') {
         state.customerData = res;
+        evaluateAndNotifyEvents(null, null, prev, res);
       }
     }
 
     async function loadAdminData(showLoader = true) {
-      const res = await apiCall({ action: 'getAdminDashboard' }, showLoader);
+      const prev = state.adminData;
+      const res = await sendRequest({ action: 'getAdminDashboard' }, showLoader);
       if (res.status === 'success') {
         state.adminData = res;
+        evaluateAndNotifyEvents(prev, res, null, null);
       }
     }
 
@@ -1360,7 +1726,7 @@
     }
 
     // =========================================================================
-    // 8. HALAMAN LANDING & AUTH
+    // 8. HALAMAN LANDING & AUTH (PAS DI LAYAR HP)
     // =========================================================================
     function renderLandingPage() {
       const s = state.publicData.settings || {};
@@ -1441,71 +1807,76 @@
 
     function renderAuthPage() {
       return `
-        <div class="min-h-[75vh] flex items-center justify-center px-3 sm:px-6 py-6">
+        <div class="flex items-center justify-center px-3 sm:px-6 py-2.5 sm:py-6">
           <div id="auth-box-wrapper" class="auth-container">
             <div class="form-box login">
-              <form onsubmit="handleLoginSubmit(event)" class="w-full max-w-xs mx-auto space-y-3 text-left">
-                <h2 class="font-display text-2xl font-bold text-slate-900 text-center">Masuk PSKU</h2>
-                <p class="text-xs text-slate-500 text-center">Akses akun Customer atau Admin</p>
-                <div>
-                  <label for="login-email" class="text-xs font-semibold text-slate-700">Email</label>
-                  <input type="email" id="login-email" required placeholder="nama@email.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+              <form onsubmit="handleLoginSubmit(event)" class="w-full max-w-xs mx-auto space-y-2 sm:space-y-3 text-left">
+                <div class="flex flex-col items-center">
+                  <img src="${PSKU_LOGO_URL}" alt="Logo PSKU" class="w-10 h-10 rounded-xl object-cover border border-slate-300 mb-1 shadow-sm">
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 text-center">Masuk PSKU</h2>
+                  <p class="text-[11px] sm:text-xs text-slate-500 text-center">Akses akun Customer atau Admin</p>
                 </div>
                 <div>
-                  <label for="login-password" class="text-xs font-semibold text-slate-700">Password</label>
-                  <div class="relative mt-1">
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
-                    <button type="button" id="btn-toggle-login-pass" onclick="togglePasswordVisibility('login-password', 'btn-toggle-login-pass')" aria-label="Lihat atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900">
+                  <label for="login-email" class="text-[11px] sm:text-xs font-semibold text-slate-700">Email</label>
+                  <input type="email" id="login-email" required placeholder="nama@email.com" class="mt-0.5 w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm">
+                </div>
+                <div>
+                  <label for="login-password" class="text-[11px] sm:text-xs font-semibold text-slate-700">Password</label>
+                  <div class="relative mt-0.5">
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3 py-2 pr-9 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm">
+                    <button type="button" id="btn-toggle-login-pass" onclick="togglePasswordVisibility('login-password', 'btn-toggle-login-pass')" aria-label="Lihat atau sembunyikan password" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900">
                       <i data-lucide="eye" class="w-4 h-4"></i>
                     </button>
                   </div>
                 </div>
                 <div class="text-right">
-                  <button type="button" onclick="navigate('forgot')" class="text-xs font-semibold text-slate-700 hover:underline">Lupa Password?</button>
+                  <button type="button" onclick="navigate('forgot')" class="text-[11px] sm:text-xs font-semibold text-slate-700 hover:underline">Lupa Password?</button>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold text-sm">Masuk</button>
+                <button type="submit" class="w-full py-2.5 sm:py-3 rounded-xl theme-btn-primary font-bold text-xs sm:text-sm">Masuk</button>
               </form>
             </div>
 
             <div class="form-box register">
-              <form onsubmit="handleRegisterSubmit(event)" class="w-full max-w-xs mx-auto space-y-2.5 text-left">
-                <h2 class="font-display text-2xl font-bold text-slate-900 text-center">Daftar Akun</h2>
-                <p class="text-xs text-slate-500 text-center">Kumpulkan 10 voucher & tukar hadiah</p>
+              <form onsubmit="handleRegisterSubmit(event)" class="w-full max-w-xs mx-auto space-y-1.5 sm:space-y-2.5 text-left">
                 <div>
-                  <label for="reg-name" class="text-xs font-semibold text-slate-700">Nama Lengkap</label>
-                  <input type="text" id="reg-name" required placeholder="Nama Anda" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                  <h2 class="font-display text-lg sm:text-2xl font-bold text-slate-900 text-center">Daftar Akun</h2>
+                  <p class="text-[11px] text-slate-500 text-center">Kumpulkan 10 voucher & tukar hadiah</p>
                 </div>
                 <div>
-                  <label for="reg-email" class="text-xs font-semibold text-slate-700">Email</label>
-                  <input type="email" id="reg-email" required placeholder="email@contoh.com" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                  <label for="reg-name" class="text-[11px] font-semibold text-slate-700">Nama Lengkap</label>
+                  <input type="text" id="reg-name" required placeholder="Nama Anda" class="mt-0.5 w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm">
                 </div>
                 <div>
-                  <label for="reg-phone" class="text-xs font-semibold text-slate-700">Nomor WhatsApp</label>
-                  <input type="tel" id="reg-phone" required placeholder="08xxxxxxxxxx" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
+                  <label for="reg-email" class="text-[11px] font-semibold text-slate-700">Email</label>
+                  <input type="email" id="reg-email" required placeholder="email@contoh.com" class="mt-0.5 w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm">
                 </div>
                 <div>
-                  <label for="reg-password" class="text-xs font-semibold text-slate-700">Password (min 6 karakter)</label>
-                  <div class="relative mt-1">
-                    <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2 pr-10 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-sm">
-                    <button type="button" id="btn-toggle-reg-pass" onclick="togglePasswordVisibility('reg-password', 'btn-toggle-reg-pass')" aria-label="Lihat atau sembunyikan password pendaftaran" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900">
+                  <label for="reg-phone" class="text-[11px] font-semibold text-slate-700">Nomor WhatsApp</label>
+                  <input type="tel" id="reg-phone" required placeholder="08xxxxxxxxxx" class="mt-0.5 w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm">
+                </div>
+                <div>
+                  <label for="reg-password" class="text-[11px] font-semibold text-slate-700">Password (min 6 karakter)</label>
+                  <div class="relative mt-0.5">
+                    <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-1.5 sm:py-2 pr-9 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm">
+                    <button type="button" id="btn-toggle-reg-pass" onclick="togglePasswordVisibility('reg-password', 'btn-toggle-reg-pass')" aria-label="Lihat atau sembunyikan password pendaftaran" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900">
                       <i data-lucide="eye" class="w-4 h-4"></i>
                     </button>
                   </div>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl theme-btn-primary font-bold text-sm">Daftar Sekarang</button>
+                <button type="submit" class="w-full py-2 sm:py-2.5 rounded-xl theme-btn-primary font-bold text-xs sm:text-sm">Daftar Sekarang</button>
               </form>
             </div>
 
             <div class="toggle-box">
               <div class="toggle-panel toggle-left">
-                <h3 class="font-display text-2xl font-bold mb-1">Baru di PSKU?</h3>
-                <p class="text-xs opacity-90 mb-3">Buat akun dan kumpulkan voucher loyalti.</p>
-                <button type="button" onclick="document.getElementById('auth-box-wrapper').classList.add('active')" class="px-5 py-2 rounded-xl border border-current text-xs font-bold hover:bg-white/15">Daftar</button>
+                <h3 class="font-display text-lg sm:text-2xl font-bold">Baru di PSKU?</h3>
+                <p class="text-[11px] sm:text-xs opacity-90">Buat akun dan kumpulkan voucher loyalti.</p>
+                <button type="button" onclick="document.getElementById('auth-box-wrapper').classList.add('active')" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-xl border border-current text-[11px] sm:text-xs font-bold hover:bg-white/15">Daftar</button>
               </div>
               <div class="toggle-panel toggle-right">
-                <h3 class="font-display text-2xl font-bold mb-1">Sudah Punya Akun?</h3>
-                <p class="text-xs opacity-90 mb-3">Masuk untuk cek voucher dan riwayat.</p>
-                <button type="button" onclick="document.getElementById('auth-box-wrapper').classList.remove('active')" class="px-5 py-2 rounded-xl border border-current text-xs font-bold hover:bg-white/15">Masuk</button>
+                <h3 class="font-display text-lg sm:text-2xl font-bold">Sudah Punya Akun?</h3>
+                <p class="text-[11px] sm:text-xs opacity-90">Masuk untuk cek voucher dan riwayat.</p>
+                <button type="button" onclick="document.getElementById('auth-box-wrapper').classList.remove('active')" class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-xl border border-current text-[11px] sm:text-xs font-bold hover:bg-white/15">Masuk</button>
               </div>
             </div>
           </div>
@@ -1514,12 +1885,29 @@
     }
 
     // =========================================================================
-    // 9. RENTAL PLAYSTATION & BOOKING ENGINE (SEWA DI TEMPAT & DIBAWA PULANG)
+    // 9. RENTAL PLAYSTATION & BOOKING ENGINE (DI TEMPAT, BAWA PULANG & JAM CUSTOM)
     // =========================================================================
     function getRentalModeLabel(mode) {
       if (mode === 'take_home') return 'Dibawa Pulang';
       if (mode === 'both') return 'Di Tempat / Bawa Pulang';
       return 'Sewa di Tempat';
+    }
+
+    function calculateCustomMinutesBilling(minutes, hourlyRate) {
+      const mins = Math.max(0, Number(minutes) || 0);
+      const rate = Math.max(0, Number(hourlyRate) || 0);
+      // Tagihan dihitung proporsional per menit berdasarkan tarif per jam (dibulatkan ke ratusan rupiah)
+      const exact = (mins / 60) * rate;
+      return Math.round(exact / 100) * 100;
+    }
+
+    function formatMinutesToDurationText(totalMinutes) {
+      const m = Math.max(0, Math.floor(Number(totalMinutes) || 0));
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      if (h > 0 && rem > 0) return `${h} jam ${rem} menit (${m} menit)`;
+      if (h > 0) return `${h} jam (${m} menit)`;
+      return `${rem} menit`;
     }
 
     function renderUnitCard(u) {
@@ -1591,7 +1979,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
           <div>
             <h1 class="font-display text-2xl sm:text-3xl font-bold">Katalog Unit PlayStation</h1>
-            <p class="text-xs sm:text-sm theme-muted-text">Pilih layanan sewa main di tempat (Lounge) atau paket unit dibawa pulang.</p>
+            <p class="text-xs sm:text-sm theme-muted-text">Pilih main di tempat atau bawa pulang dengan durasi tetap maupun sistem jam custom (main bebas dulu, hitung menit/jam).</p>
           </div>
 
           <div class="flex gap-2 overflow-x-auto pb-1">
@@ -1672,21 +2060,21 @@
 
               <form onsubmit="submitBookingForm(event, '${escapeHTML(u.unit_id)}', ${Number(u.hourly_rate)})" class="space-y-4">
                 <div>
-                  <label for="bk-rental-mode" class="text-xs font-semibold">Jenis Layanan Sewa</label>
+                  <label for="bk-rental-mode" class="text-xs font-semibold">Pilih Main di Tempat atau Sewa Bawa Pulang</label>
                   <select id="bk-rental-mode" onchange="toggleTakeHomeFields()" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
-                    ${unitMode !== 'take_home' ? `<option value="in_place" ${defaultMode === 'in_place' ? 'selected' : ''}>Sewa di Tempat (Main di Lounge PSKU)</option>` : ''}
+                    ${unitMode !== 'take_home' ? `<option value="in_place" ${defaultMode === 'in_place' ? 'selected' : ''}>Main PS di Tempat (Lounge PSKU)</option>` : ''}
                     ${unitMode !== 'in_place' ? `<option value="take_home" ${defaultMode === 'take_home' ? 'selected' : ''}>Sewa Dibawa Pulang (Bawa Unit ke Rumah)</option>` : ''}
                   </select>
                 </div>
 
                 <div id="bk-takehome-wrapper" class="${defaultMode === 'take_home' ? '' : 'hidden'} p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
                   <label for="bk-delivery-address" class="text-xs font-semibold theme-accent-text">Alamat Lengkap & Jaminan (Wajib untuk Dibawa Pulang)</label>
-                  <textarea id="bk-delivery-address" rows="2" placeholder="Masukkan alamat lengkap pengantaran / penjemputan serta jenis kartu identitas jaminan (KTP/SIM)" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm"></textarea>
+                  <textarea id="bk-delivery-address" rows="2" placeholder="Masukkan alamat lengkap & kartu identitas jaminan (KTP/SIM)" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm"></textarea>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="bk-date" class="text-xs font-semibold">Tanggal Mulai Sewa (WIB)</label>
+                    <label for="bk-date" class="text-xs font-semibold">Tanggal Mulai (WIB)</label>
                     <input type="date" id="bk-date" value="${todayWib}" min="${todayWib}" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
                   </div>
                   <div>
@@ -1696,9 +2084,10 @@
                 </div>
 
                 <div>
-                  <label for="bk-package" class="text-xs font-semibold">Pilih Paket / Tarif</label>
+                  <label for="bk-package" class="text-xs font-semibold">Sistem Durasi / Paket</label>
                   <select id="bk-package" onchange="recalcBookingPrice(${Number(u.hourly_rate)})" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
-                    <option value="hourly">Reguler Per Jam (${formatRp(u.hourly_rate)} / jam)</option>
+                    <option value="custom_open">Sistem Jam Custom (Main Bebas Dulu, Hitung Menit/Jam)</option>
+                    <option value="hourly">Durasi Tetap Per Jam (${formatRp(u.hourly_rate)} / jam)</option>
                     ${packages.map((pkg, idx) => `
                       <option value="pkg_${idx}" data-hours="${Number(pkg.hours)}" data-price="${Number(pkg.price)}">
                         ${escapeHTML(pkg.name)} (${Number(pkg.hours)} Jam — ${formatRp(pkg.price)})
@@ -1707,9 +2096,14 @@
                   </select>
                 </div>
 
-                <div id="bk-hours-wrapper">
+                <div id="bk-custom-open-info" class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-1.5 text-xs">
+                  <div class="font-bold theme-accent-text">Sistem Jam Custom Aktif</div>
+                  <p class="theme-muted-text">Anda bisa mulai main bebas dulu. Saat sesi selesai, Admin akan mencatat lama menit/jam bermain Anda dan tagihan otomatis terhitung (${formatRp(u.hourly_rate)}/jam secara proporsional per menit).</p>
+                </div>
+
+                <div id="bk-hours-wrapper" style="display: none;">
                   <label for="bk-hours" class="text-xs font-semibold">Durasi Sewa (Jam)</label>
-                  <input type="number" id="bk-hours" min="1" max="72" value="2" oninput="recalcBookingPrice(${Number(u.hourly_rate)})" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
+                  <input type="number" id="bk-hours" min="1" max="168" value="2" oninput="recalcBookingPrice(${Number(u.hourly_rate)})" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm">
                 </div>
 
                 <div>
@@ -1719,8 +2113,8 @@
 
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-between">
                   <div>
-                    <span class="text-xs theme-muted-text block">Estimasi Total Biaya</span>
-                    <span id="bk-total-display" class="font-display font-bold text-xl theme-accent-text">${formatRp(Number(u.hourly_rate) * 2)}</span>
+                    <span id="bk-total-label" class="text-xs theme-muted-text block">Tarif Dasar / Jam (Dihitung saat selesai main)</span>
+                    <span id="bk-total-display" class="font-display font-bold text-xl theme-accent-text">${formatRp(Number(u.hourly_rate))} / jam</span>
                   </div>
                   <span class="text-[11px] text-emerald-300 font-semibold">+1 Bonus Voucher</span>
                 </div>
@@ -1750,19 +2144,38 @@
       const sel = document.getElementById('bk-package');
       const hoursInput = document.getElementById('bk-hours');
       const hoursWrapper = document.getElementById('bk-hours-wrapper');
-      let total = 0;
+      const customInfo = document.getElementById('bk-custom-open-info');
+      const totalLabel = document.getElementById('bk-total-label');
+      const totalDisplay = document.getElementById('bk-total-display');
+
+      if (!sel || !totalDisplay) return 0;
+
+      if (sel.value === 'custom_open') {
+        if (hoursWrapper) hoursWrapper.style.display = 'none';
+        if (customInfo) customInfo.style.display = 'block';
+        if (totalLabel) totalLabel.textContent = 'Sistem Jam Custom (Dihitung per menit/jam saat selesai)';
+        totalDisplay.textContent = `${formatRp(hourlyRate)} / jam`;
+        return 0;
+      }
+
+      if (customInfo) customInfo.style.display = 'none';
 
       if (sel.value === 'hourly') {
-        hoursWrapper.style.display = 'block';
-        total = hourlyRate * (Math.max(1, Number(hoursInput.value) || 1));
+        if (hoursWrapper) hoursWrapper.style.display = 'block';
+        const h = Math.max(1, Number(hoursInput ? hoursInput.value : 1) || 1);
+        const total = hourlyRate * h;
+        if (totalLabel) totalLabel.textContent = 'Estimasi Total Biaya';
+        totalDisplay.textContent = formatRp(total);
+        return total;
       } else {
-        hoursWrapper.style.display = 'none';
+        if (hoursWrapper) hoursWrapper.style.display = 'none';
         const opt = sel.options[sel.selectedIndex];
-        hoursInput.value = opt.dataset.hours;
-        total = Number(opt.dataset.price);
+        if (hoursInput) hoursInput.value = opt.dataset.hours;
+        const total = Number(opt.dataset.price);
+        if (totalLabel) totalLabel.textContent = 'Estimasi Total Biaya Paket';
+        totalDisplay.textContent = formatRp(total);
+        return total;
       }
-      document.getElementById('bk-total-display').textContent = formatRp(total);
-      return total;
     }
 
     async function submitBookingForm(e, unitId, hourlyRate) {
@@ -1772,7 +2185,8 @@
 
       try {
         const sel = document.getElementById('bk-package');
-        const packageIndex = sel.value === 'hourly' ? -1 : Number(sel.value.replace('pkg_', ''));
+        const isCustomOpen = sel.value === 'custom_open';
+        const packageIndex = (!isCustomOpen && sel.value.startsWith('pkg_')) ? Number(sel.value.replace('pkg_', '')) : -1;
         const rentalMode = document.getElementById('bk-rental-mode').value;
         const deliveryAddress = document.getElementById('bk-delivery-address').value.trim();
 
@@ -1781,21 +2195,22 @@
           return;
         }
 
-        const res = await apiCall({
+        const res = await sendRequest({
           action: 'createBooking',
           unit_id: unitId,
           rental_mode: rentalMode,
+          billing_mode: isCustomOpen ? 'custom_open' : 'fixed',
           delivery_address: deliveryAddress,
           booking_date: document.getElementById('bk-date').value,
           start_time: document.getElementById('bk-time').value,
-          duration_hours: Number(document.getElementById('bk-hours').value),
+          duration_hours: isCustomOpen ? 0 : Number(document.getElementById('bk-hours').value || 1),
           package_index: packageIndex,
           notes: document.getElementById('bk-notes').value
         });
 
         if (res.status === 'success') {
           showToast(res.message, 'success');
-          const pub = await apiCall({ action: 'getPublicData' }, false);
+          const pub = await sendRequest({ action: 'getPublicData' }, false);
           if (pub.status === 'success') state.publicData = pub;
           navigate('profile');
         } else {
@@ -1991,7 +2406,8 @@
       state.isSubmitting = true;
 
       try {
-        const res = await apiCall({
+        await requestBrowserNotificationPermission(false);
+        const res = await sendRequest({
           action: 'createOrder',
           items: state.cart.map(i => ({ prod_id: i.prod_id, qty: i.qty })),
           table_or_unit: document.getElementById('ord-location').value || 'Lounge',
@@ -2013,7 +2429,7 @@
     }
 
     // =========================================================================
-    // 11. SISTEM VOUCHER & QR VERIFIKASI BACKEND (ANTI PEMALSUAN)
+    // 11. SISTEM VOUCHER & QR VERIFIKASI BACKEND + IZIN KAMERA SITUS
     // =========================================================================
     function buildSecureQrTokenPayload(cd, user) {
       const validList = (cd && cd.vouchers ? cd.vouchers : []).filter(v => v.status === 'validated');
@@ -2022,7 +2438,6 @@
       const ownerId = (user && user.user_id) ? user.user_id : '';
       const bundleCodes = validList.slice(0, 10).map(v => v.code);
 
-      // QR berisi identitas & kode voucher unik saja; jumlah sah dihitung oleh backend dari database
       const qrToken = JSON.stringify({
         platform: 'PSKU-VOUCHER-VERIFY',
         user_id: ownerId,
@@ -2032,23 +2447,92 @@
     }
 
     let activeQrScanner = null;
+
+    async function requestAndStartCameraScanner() {
+      const box = document.getElementById('qr-reader-box');
+      const statusEl = document.getElementById('camera-permission-status');
+      if (!box) return;
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-rose-300">Browser Anda tidak mendukung akses kamera langsung (atau situs tidak dibuka melalui HTTPS). Gunakan input manual di bawah.</span>`;
+        }
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="theme-accent-text">Meminta izin akses kamera situs... Silakan klik <strong>Izinkan / Allow</strong> pada dialog browser.</span>`;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        stream.getTracks().forEach(track => track.stop());
+
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-emerald-300">Izin kamera diberikan. Mengaktifkan pemindai QR...</span>`;
+        }
+
+        if (typeof Html5Qrcode !== 'undefined') {
+          if (activeQrScanner) {
+            await activeQrScanner.stop().catch(() => {});
+            activeQrScanner = null;
+          }
+          box.innerHTML = '';
+          activeQrScanner = new Html5Qrcode("qr-reader-box");
+
+          const cameras = await Html5Qrcode.getCameras().catch(() => []);
+          const backCam = cameras.find(c => /back|rear|environment|belakang/i.test(c.label));
+          const cameraConfig = backCam ? backCam.id : { facingMode: "environment" };
+
+          await activeQrScanner.start(
+            cameraConfig,
+            { fps: 10, qrbox: { width: 210, height: 210 } },
+            (decodedText) => {
+              const inp = document.getElementById('manual-qr-input');
+              if (inp) inp.value = decodedText;
+              verifyQrVoucherWithBackend(decodedText);
+            },
+            () => {}
+          );
+
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="text-emerald-300">Kamera aktif. Arahkan ke QR Code voucher pelanggan.</span>`;
+          }
+        }
+      } catch (err) {
+        const msg = err && err.name === 'NotAllowedError'
+          ? 'Izin kamera ditolak oleh pengguna/browser. Klik ikon gembok di bilah alamat browser untuk mengizinkan kamera, lalu tekan tombol "Izinkan & Aktifkan Kamera".'
+          : `Kamera tidak dapat diakses (${escapeHTML(err.message || 'Perangkat tidak ditemukan')}).`;
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-amber-300">${msg}</span>`;
+        }
+        box.innerHTML = `<div class="p-4 text-[11px] theme-muted-text text-center">Kamera belum aktif. Tekan tombol <strong>Izinkan & Aktifkan Kamera</strong> di atas atau masukkan kode voucher secara manual.</div>`;
+      }
+    }
+
     function openQrScannerModal() {
       if (!state.user || state.user.role !== 'admin') {
         showToast("Fitur Scan & Validasi QR Voucher khusus untuk Admin.", "error");
         return;
       }
 
-      openModal("Scan QR Voucher Pelanggan (Verifikasi Server)", `
-        <div class="space-y-4">
-          <div class="p-3 rounded-xl bg-white/10 border border-white/20 text-xs theme-muted-text">
-            Arahkan kamera ke QR Code 10 Voucher milik pelanggan, atau masukkan ID User / Kode QR. Sistem akan memverifikasi jumlah voucher sah langsung dari database.
+      openModal("Scan QR Voucher Pelanggan", `
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 border border-white/20 text-xs">
+            <div id="camera-permission-status" class="flex-1 theme-muted-text">Menyiapkan izin akses kamera...</div>
+            <button type="button" onclick="requestAndStartCameraScanner()" class="px-3 py-1.5 rounded-lg theme-btn-primary text-[11px] font-bold shrink-0">
+              Izinkan & Aktifkan Kamera
+            </button>
           </div>
 
-          <div id="qr-reader-box" class="w-full rounded-2xl overflow-hidden bg-black/50 border border-white/15"></div>
+          <div id="qr-reader-box" class="w-full min-h-[180px] rounded-2xl overflow-hidden bg-black/60 border border-white/15 flex items-center justify-center"></div>
 
           <form onsubmit="handleVerifyScannedQr(event)" class="space-y-2.5 pt-1">
-            <label for="manual-qr-input" class="text-xs font-semibold">Data QR Code / User ID Pelanggan</label>
-            <input type="text" id="manual-qr-input" placeholder='Tempel hasil scan QR atau USR-XXXXXXXX...' required class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs">
+            <label for="manual-qr-input" class="text-xs font-semibold">Data QR Code / Kode Voucher / User ID</label>
+            <input type="text" id="manual-qr-input" placeholder='Hasil scan QR atau PSKU-XXXXXX / USR-XXXXXXXX...' required class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs">
             <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold text-xs">
               Verifikasi Keaslian Voucher di Server
             </button>
@@ -2058,25 +2542,9 @@
         </div>
       `);
 
-      if (typeof Html5Qrcode !== 'undefined') {
-        setTimeout(() => {
-          const box = document.getElementById('qr-reader-box');
-          if (!box) return;
-          activeQrScanner = new Html5Qrcode("qr-reader-box");
-          activeQrScanner.start(
-            { facingMode: "environment" },
-            { fps: 10, qrbox: { width: 200, height: 200 } },
-            (decodedText) => {
-              const inp = document.getElementById('manual-qr-input');
-              if (inp) inp.value = decodedText;
-              verifyQrVoucherWithBackend(decodedText);
-            },
-            () => {}
-          ).catch(() => {
-            box.innerHTML = `<div class="p-3 text-[11px] theme-muted-text text-center">Kamera tidak tersedia: gunakan kolom input di bawah untuk memverifikasi kode QR / User ID.</div>`;
-          });
-        }, 80);
-      }
+      setTimeout(() => {
+        requestAndStartCameraScanner();
+      }, 100);
     }
 
     function handleVerifyScannedQr(e) {
@@ -2087,7 +2555,7 @@
 
     async function verifyQrVoucherWithBackend(rawText) {
       if (!rawText) return;
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'adminVerifyQrBundle',
         qr_payload: rawText
       }, true);
@@ -2247,7 +2715,7 @@
     async function handleClaimCode(e) {
       e.preventDefault();
       const code = document.getElementById('claim-vch-code').value;
-      const res = await apiCall({ action: 'claimVoucherCode', code });
+      const res = await sendRequest({ action: 'claimVoucherCode', code });
       if (res.status === 'success') {
         showToast(res.message, 'success');
         await loadCustomerData(true);
@@ -2272,7 +2740,7 @@
       if (state.isSubmitting) return;
       state.isSubmitting = true;
       try {
-        const res = await apiCall({ action: 'requestRedemption', reward_id: rewardId });
+        const res = await sendRequest({ action: 'requestRedemption', reward_id: rewardId });
         if (res.status === 'success') {
           showToast(res.message, 'success');
           await loadCustomerData(true);
@@ -2303,7 +2771,8 @@
                 <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-white/10 theme-accent-text text-[11px] font-bold uppercase">${escapeHTML(u.role)}</span>
               </div>
             </div>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-3">
+              <button onclick="requestBrowserNotificationPermission(true)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Notif HP</button>
               <button onclick="openEditProfileModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Edit Profil</button>
               <button onclick="navigate('voucher')" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-bold">
                 ${cd.validVouchersCount}/10 Voucher
@@ -2336,20 +2805,29 @@
                 <i data-lucide="gamepad-2" class="w-5 h-5 theme-accent-text"></i> Riwayat Booking Rental
               </h3>
               <div class="space-y-3 max-h-80 overflow-y-auto">
-                ${cd.bookings.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada riwayat booking.</p>` : cd.bookings.map(b => `
-                  <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                    <div class="flex justify-between items-center gap-2">
-                      <span class="font-bold text-sm">${escapeHTML(b.unit_name)}</span>
-                      <div class="flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10">${escapeHTML(getRentalModeLabel(b.rental_mode))}</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 theme-accent-text uppercase">${escapeHTML(b.status)}</span>
+                ${cd.bookings.length === 0 ? `<p class="text-xs theme-muted-text">Belum ada riwayat booking.</p>` : cd.bookings.map(b => {
+                  const isCustomOpen = b.billing_mode === 'custom_open';
+                  const minsPlayed = Number(b.actual_minutes || 0);
+                  return `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                      <div class="flex justify-between items-center gap-2">
+                        <span class="font-bold text-sm">${escapeHTML(b.unit_name)}</span>
+                        <div class="flex items-center gap-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10">${escapeHTML(getRentalModeLabel(b.rental_mode))}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 theme-accent-text uppercase">${escapeHTML(b.status)}</span>
+                        </div>
                       </div>
+                      <p class="text-xs theme-muted-text">
+                        ${escapeHTML(b.booking_date)} • Mulai ${escapeHTML(b.start_time)} WIB •
+                        ${isCustomOpen
+                          ? (minsPlayed > 0 ? `Durasi tercatat: ${escapeHTML(formatMinutesToDurationText(minsPlayed))}` : 'Jam Custom (Main Bebas)')
+                          : `${Number(b.duration_hours)} Jam`}
+                      </p>
+                      ${b.delivery_address ? `<p class="text-[11px] theme-muted-text">Alamat/Jaminan: ${escapeHTML(b.delivery_address)}</p>` : ''}
+                      <p class="text-xs font-bold text-emerald-300">${isCustomOpen && Number(b.total_price) === 0 ? 'Tagihan dihitung saat selesai main' : formatRp(b.total_price)}</p>
                     </div>
-                    <p class="text-xs theme-muted-text">${escapeHTML(b.booking_date)} • Jam ${escapeHTML(b.start_time)} - ${escapeHTML(b.end_time)} WIB (${Number(b.duration_hours)} Jam)</p>
-                    ${b.delivery_address ? `<p class="text-[11px] theme-muted-text">Alamat/Jaminan: ${escapeHTML(b.delivery_address)}</p>` : ''}
-                    <p class="text-xs font-bold text-emerald-300">${formatRp(b.total_price)}</p>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             </div>
 
@@ -2406,11 +2884,12 @@
       const phone = document.getElementById('ep-phone').value.trim();
       const avatar = document.getElementById('ep-avatar').value.trim();
 
-      const res = await apiCall({ action: 'updateProfile', name, phone, avatar });
+      const res = await sendRequest({ action: 'updateProfile', name, phone, avatar });
       if (res.status === 'success') {
         state.user.name = name;
         state.user.phone = phone;
         if (avatar) state.user.avatar = avatar;
+        persistAuthSession(state.token, state.user);
         closeModal();
         updateAuthUI();
         renderCurrentPage();
@@ -2421,7 +2900,7 @@
     }
 
     // =========================================================================
-    // 13. ADMIN DASHBOARD — FULL CONTROL CENTER
+    // 13. ADMIN DASHBOARD — FULL CONTROL CENTER + JAM CUSTOM BILLING + 3x5 CM
     // =========================================================================
     function renderAdminDashboardPage() {
       const ad = state.adminData || { users: [], bookings: [], orders: [], transactions: [], vouchers: [], rewards: [], redemptions: [], logs: [] };
@@ -2447,9 +2926,14 @@
               <span class="text-xs font-bold theme-accent-text uppercase tracking-widest">Master Control Panel</span>
               <h1 class="font-display text-2xl sm:text-3xl font-extrabold">PSKU Admin Command Center</h1>
             </div>
-            <button onclick="refreshAllAdmin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold flex items-center gap-2 w-fit">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronisasi Data
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="requestBrowserNotificationPermission(true)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="bell" class="w-4 h-4"></i> Izin Notif HP
+              </button>
+              <button onclick="refreshAllAdmin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold flex items-center gap-2 w-fit">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronisasi Data
+              </button>
+            </div>
           </div>
 
           <div class="flex gap-2 overflow-x-auto pb-2">
@@ -2473,7 +2957,7 @@
     }
 
     async function refreshAllAdmin() {
-      const pub = await apiCall({ action: 'getPublicData' }, false);
+      const pub = await sendRequest({ action: 'getPublicData' }, false);
       if (pub.status === 'success') state.publicData = pub;
       await loadAdminData(true);
       renderCurrentPage();
@@ -2533,31 +3017,45 @@
       if (tab === 'bookings') {
         return `
           <div class="glass-panel p-6 rounded-3xl space-y-4">
-            <h3 class="font-display font-bold text-lg">Manajemen Jadwal & Booking PS</h3>
+            <h3 class="font-display font-bold text-lg">Manajemen Jadwal, Jam Custom & Tagihan PS</h3>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead class="theme-muted-text border-b border-white/10">
-                  <tr><th class="pb-3">Customer</th><th class="pb-3">Unit</th><th class="pb-3">Jadwal</th><th class="pb-3">Total</th><th class="pb-3">Status</th><th class="pb-3">Aksi</th></tr>
+                  <tr><th class="pb-3">Customer</th><th class="pb-3">Unit & Mode</th><th class="pb-3">Durasi</th><th class="pb-3">Tagihan</th><th class="pb-3">Status</th><th class="pb-3">Aksi</th></tr>
                 </thead>
                 <tbody class="divide-y divide-white/5">
-                  ${ad.bookings.map(b => `
-                    <tr>
-                      <td class="py-3 font-bold">${escapeHTML(b.user_name)}</td>
-                      <td class="py-3">
-                        <div>${escapeHTML(b.unit_name)}</div>
-                        <span class="text-[10px] theme-accent-text">${escapeHTML(getRentalModeLabel(b.rental_mode))}</span>
-                        ${b.delivery_address ? `<div class="text-[10px] theme-muted-text">${escapeHTML(b.delivery_address)}</div>` : ''}
-                      </td>
-                      <td class="py-3">${escapeHTML(b.booking_date)} (${escapeHTML(b.start_time)}-${escapeHTML(b.end_time)})</td>
-                      <td class="py-3 text-emerald-300 font-bold">${formatRp(b.total_price)}</td>
-                      <td class="py-3 uppercase font-bold theme-accent-text">${escapeHTML(b.status)}</td>
-                      <td class="py-3">
-                        <select onchange="adminChangeBooking('${escapeHTML(b.booking_id)}', this.value)" class="bg-slate-900 border border-white/20 rounded-lg px-2 py-1 text-white">
-                          ${['pending', 'active', 'completed', 'cancelled'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-                        </select>
-                      </td>
-                    </tr>
-                  `).join('')}
+                  ${ad.bookings.map(b => {
+                    const isCustomOpen = b.billing_mode === 'custom_open';
+                    const minsPlayed = Number(b.actual_minutes || 0);
+                    return `
+                      <tr>
+                        <td class="py-3 font-bold">${escapeHTML(b.user_name)}</td>
+                        <td class="py-3">
+                          <div>${escapeHTML(b.unit_name)}</div>
+                          <span class="text-[10px] theme-accent-text">${escapeHTML(getRentalModeLabel(b.rental_mode))}</span>
+                          ${b.delivery_address ? `<div class="text-[10px] theme-muted-text">${escapeHTML(b.delivery_address)}</div>` : ''}
+                        </td>
+                        <td class="py-3">
+                          <div>${escapeHTML(b.booking_date)} (${escapeHTML(b.start_time)})</div>
+                          <span class="text-[10px] ${isCustomOpen ? 'text-amber-300 font-semibold' : 'theme-muted-text'}">
+                            ${isCustomOpen
+                              ? (minsPlayed > 0 ? `Custom: ${escapeHTML(formatMinutesToDurationText(minsPlayed))}` : 'Jam Custom (Berjalan / Bebas)')
+                              : `${Number(b.duration_hours)} Jam (${escapeHTML(b.end_time)})`}
+                          </span>
+                        </td>
+                        <td class="py-3 text-emerald-300 font-bold">${formatRp(b.total_price)}</td>
+                        <td class="py-3 uppercase font-bold theme-accent-text">${escapeHTML(b.status)}</td>
+                        <td class="py-3 space-y-1.5">
+                          <button type="button" onclick='openCustomDurationBillingModal(${JSON.stringify(b).replace(/'/g, "&apos;")})' class="block px-2.5 py-1 rounded-lg theme-btn-primary font-bold">
+                            Hitung Jam / Menit
+                          </button>
+                          <select onchange="adminChangeBooking('${escapeHTML(b.booking_id)}', this.value)" class="bg-slate-900 border border-white/20 rounded-lg px-2 py-1 text-white">
+                            ${['pending', 'active', 'completed', 'cancelled'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                          </select>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
                 </tbody>
               </table>
             </div>
@@ -2601,7 +3099,7 @@
           <div class="space-y-6">
             <div class="glass-panel p-6 rounded-3xl space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="font-display font-bold text-lg">Terbitkan / Berikan Voucher ke Customer</h3>
+                <h3 class="font-display font-bold text-lg">Terbitkan Voucher Kotak 3x5 cm + QR</h3>
                 <button onclick="openQrScannerModal()" class="px-3.5 py-2 rounded-xl theme-btn-primary text-xs font-bold flex items-center gap-1.5">
                   <i data-lucide="qr-code" class="w-4 h-4"></i> Scan QR Customer
                 </button>
@@ -2613,12 +3111,12 @@
                 </select>
                 <input type="number" id="adm-vch-qty" min="1" max="20" value="1" placeholder="Jumlah" class="bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-xs">
                 <input type="text" id="adm-vch-src" value="Bonus Kasir PSKU" placeholder="Keterangan" class="bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-xs">
-                <button type="submit" class="rounded-xl theme-btn-primary font-bold text-xs py-2.5">Buat Voucher</button>
+                <button type="submit" class="rounded-xl theme-btn-primary font-bold text-xs py-2.5">Buat & Cetak Kartu 3x5 cm</button>
               </form>
             </div>
 
             <div class="glass-panel p-6 rounded-3xl space-y-4">
-              <h3 class="font-display font-bold text-lg">Validasi Voucher Customer</h3>
+              <h3 class="font-display font-bold text-lg">Validasi & Pratinjau Voucher Customer</h3>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
                   <thead class="theme-muted-text border-b border-white/10">
@@ -2631,7 +3129,10 @@
                         <td class="py-3">${escapeHTML(v.user_name)}</td>
                         <td class="py-3 theme-muted-text">${escapeHTML(v.source)}</td>
                         <td class="py-3 font-bold">${escapeHTML(v.status)}</td>
-                        <td class="py-3 flex gap-2">
+                        <td class="py-3 flex flex-wrap gap-2 items-center">
+                          <button type="button" onclick="openGeneratedVoucherCardsModal(['${escapeHTML(v.code)}'], '${escapeHTML(v.user_name)}', '${escapeHTML(v.source)}')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold">
+                            Kartu 3x5 cm
+                          </button>
                           ${v.status === 'pending' ? `
                             <button onclick="adminValidateVch('${escapeHTML(v.voucher_id)}', 'validated')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Validasi</button>
                             <button onclick="adminValidateVch('${escapeHTML(v.voucher_id)}', 'rejected')" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold">Tolak</button>
@@ -2845,54 +3346,210 @@
     }
 
     // =========================================================================
-    // 14. ADMIN ACTION HANDLERS & MODALS
+    // 14. ADMIN ACTION HANDLERS, JAM CUSTOM BILLING & KARTU VOUCHER 3x5 CM
     // =========================================================================
+    function openCustomDurationBillingModal(b) {
+      const unitObj = (state.publicData.units || []).find(u => u.unit_id === b.unit_id);
+      const baseRate = unitObj ? Number(unitObj.hourly_rate) : (Number(b.duration_hours) > 0 ? Math.round(Number(b.total_price || 20000) / Number(b.duration_hours)) : 20000);
+      const initialMinutes = Number(b.actual_minutes) > 0 ? Number(b.actual_minutes) : (Number(b.duration_hours) > 0 ? Math.round(Number(b.duration_hours) * 60) : 90);
+      const initialBill = calculateCustomMinutesBilling(initialMinutes, baseRate);
+
+      openModal(`Hitung Durasi & Tagihan — ${b.user_name}`, `
+        <form onsubmit="submitCustomDurationBilling(event, '${escapeHTML(b.booking_id)}', ${baseRate})" class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/15 text-xs space-y-1">
+            <div><strong>Unit:</strong> ${escapeHTML(b.unit_name)} (${escapeHTML(getRentalModeLabel(b.rental_mode))})</div>
+            <div><strong>Mulai:</strong> ${escapeHTML(b.booking_date)} • ${escapeHTML(b.start_time)} WIB</div>
+            <div><strong>Tarif Unit:</strong> ${formatRp(baseRate)} / jam</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="cdb-hours" class="text-xs font-semibold">Jam Bermain</label>
+              <input type="number" id="cdb-hours" min="0" max="240" value="${Math.floor(initialMinutes / 60)}" oninput="syncCustomBillingPreview(${baseRate})" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm">
+            </div>
+            <div>
+              <label for="cdb-minutes" class="text-xs font-semibold">Sisa Menit Bermain</label>
+              <input type="number" id="cdb-minutes" min="0" max="59" value="${initialMinutes % 60}" oninput="syncCustomBillingPreview(${baseRate})" class="mt-1 w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label for="cdb-total-minutes" class="text-xs font-semibold">Atau Isi Total Menit Langsung</label>
+            <input type="number" id="cdb-total-minutes" min="1" max="14400" value="${initialMinutes}" oninput="syncFromTotalMinutes(${baseRate})" required class="mt-1 w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-sm">
+          </div>
+
+          <div>
+            <label for="cdb-status" class="text-xs font-semibold">Status Sesi Setelah Dihitung</label>
+            <select id="cdb-status" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white text-sm">
+              <option value="active" ${b.status === 'active' ? 'selected' : ''}>active (Sedang Main)</option>
+              <option value="completed" ${b.status === 'completed' || b.status === 'pending' ? 'selected' : ''}>completed (Selesai & Lunas Tagihan)</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 flex items-center justify-between">
+            <div>
+              <span id="cdb-dur-summary" class="text-xs theme-muted-text block">${escapeHTML(formatMinutesToDurationText(initialMinutes))}</span>
+              <span class="text-[11px] text-emerald-300">Total Tagihan Terhitung</span>
+            </div>
+            <span id="cdb-price-preview" class="font-display font-extrabold text-xl text-emerald-300">${formatRp(initialBill)}</span>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl theme-btn-primary font-bold text-sm">
+            Simpan Durasi & Hitung Tagihan
+          </button>
+        </form>
+      `);
+    }
+
+    function syncCustomBillingPreview(baseRate) {
+      const h = Math.max(0, Number(document.getElementById('cdb-hours').value) || 0);
+      const m = Math.max(0, Number(document.getElementById('cdb-minutes').value) || 0);
+      const totalMins = (h * 60) + m;
+      const totInput = document.getElementById('cdb-total-minutes');
+      if (totInput) totInput.value = totalMins;
+      document.getElementById('cdb-dur-summary').textContent = formatMinutesToDurationText(totalMins);
+      document.getElementById('cdb-price-preview').textContent = formatRp(calculateCustomMinutesBilling(totalMins, baseRate));
+    }
+
+    function syncFromTotalMinutes(baseRate) {
+      const totalMins = Math.max(0, Number(document.getElementById('cdb-total-minutes').value) || 0);
+      document.getElementById('cdb-hours').value = Math.floor(totalMins / 60);
+      document.getElementById('cdb-minutes').value = totalMins % 60;
+      document.getElementById('cdb-dur-summary').textContent = formatMinutesToDurationText(totalMins);
+      document.getElementById('cdb-price-preview').textContent = formatRp(calculateCustomMinutesBilling(totalMins, baseRate));
+    }
+
+    async function submitCustomDurationBilling(e, bookingId, baseRate) {
+      e.preventDefault();
+      const actualMinutes = Math.max(1, Number(document.getElementById('cdb-total-minutes').value) || 0);
+      const status = document.getElementById('cdb-status').value;
+      const calculatedPrice = calculateCustomMinutesBilling(actualMinutes, baseRate);
+
+      const res = await sendRequest({
+        action: 'adminUpdateBookingStatus',
+        booking_id: bookingId,
+        status: status,
+        actual_minutes: actualMinutes,
+        total_price: calculatedPrice
+      });
+
+      closeModal();
+      showToast(res.message || `Tagihan ${formatRp(calculatedPrice)} tersimpan.`, res.status === 'success' ? 'success' : 'error');
+      await refreshAllAdmin();
+    }
+
     async function adminChangeBooking(bookingId, status) {
-      const res = await apiCall({ action: 'adminUpdateBookingStatus', booking_id: bookingId, status });
+      const res = await sendRequest({ action: 'adminUpdateBookingStatus', booking_id: bookingId, status });
       showToast(res.message, res.status === 'success' ? 'success' : 'error');
       await refreshAllAdmin();
     }
 
     async function adminChangeOrder(orderId, status) {
-      const res = await apiCall({ action: 'adminUpdateOrderStatus', order_id: orderId, status });
+      const res = await sendRequest({ action: 'adminUpdateOrderStatus', order_id: orderId, status });
       showToast(res.message, res.status === 'success' ? 'success' : 'error');
       await refreshAllAdmin();
     }
 
+    function openGeneratedVoucherCardsModal(codes, ownerLabel = 'Pelanggan PSKU', sourceLabel = 'Voucher Resmi') {
+      const list = Array.isArray(codes) ? codes : [];
+      if (list.length === 0) return;
+
+      openModal(`Voucher Kotak 3x5 cm (${list.length} Kartu)`, `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 border border-white/20 text-xs">
+            <span>Ukuran cetak presisi <strong>3 x 5 cm</strong> dengan QR di tengah & watermark validasi <strong>PSKU</strong>.</span>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl theme-btn-primary text-xs font-bold shrink-0 flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak Voucher
+            </button>
+          </div>
+
+          <div id="printable-vouchers-area" class="flex flex-wrap justify-center gap-4 p-4 rounded-2xl bg-black/40 border border-white/15">
+            ${list.map((code, idx) => `
+              <div class="voucher-card-3x5" aria-label="Voucher PSKU ${escapeHTML(code)}">
+                <div class="voucher-watermark" aria-hidden="true">
+                  <span>PSKU VALID</span>
+                  <span>PSKU OFFICIAL</span>
+                  <span>PSKU VALID</span>
+                </div>
+
+                <div class="relative z-10 w-full text-center border-b border-slate-300 pb-0.5">
+                  <div class="font-display font-extrabold text-[11px] tracking-widest text-slate-900 leading-none">PSKU</div>
+                  <div class="text-[6.5px] font-bold uppercase tracking-wider text-emerald-700 leading-tight mt-0.5">VALIDATED VOUCHER</div>
+                </div>
+
+                <div id="vch-3x5-qr-${idx}" class="voucher-qr-box"></div>
+
+                <div class="relative z-10 w-full text-center border-t border-slate-300 pt-0.5 space-y-0.5">
+                  <div class="font-mono font-extrabold text-[8.5px] tracking-tight text-slate-900 leading-none">${escapeHTML(code)}</div>
+                  <div class="text-[6px] font-semibold text-slate-600 truncate px-0.5">${escapeHTML(ownerLabel)}</div>
+                  <div class="text-[5.5px] font-bold uppercase tracking-widest text-slate-500">OFFICIAL • PSKU</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `);
+
+      setTimeout(() => {
+        if (typeof QRCode === 'undefined') return;
+        list.forEach((code, idx) => {
+          const targetEl = document.getElementById(`vch-3x5-qr-${idx}`);
+          if (targetEl) {
+            targetEl.innerHTML = '';
+            new QRCode(targetEl, {
+              text: JSON.stringify({ platform: 'PSKU-VOUCHER', code: code, validated: true }),
+              width: 74,
+              height: 74,
+              colorDark: "#0f172a",
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          }
+        });
+      }, 60);
+    }
+
     async function adminCreateVouchers(e) {
       e.preventDefault();
-      const res = await apiCall({
+      const userSelect = document.getElementById('adm-vch-user');
+      const selectedOption = userSelect.options[userSelect.selectedIndex];
+      const ownerLabel = userSelect.value ? selectedOption.text.split(' (')[0] : 'Klaim Kode Bebas';
+      const sourceText = document.getElementById('adm-vch-src').value;
+
+      const res = await sendRequest({
         action: 'adminIssueVoucher',
-        user_id: document.getElementById('adm-vch-user').value,
+        user_id: userSelect.value,
         count: document.getElementById('adm-vch-qty').value,
-        source: document.getElementById('adm-vch-src').value
+        source: sourceText
       });
       if (res.status === 'success') {
-        showToast(`${res.message} Kode: ${(res.codes || []).join(', ')}`, 'success');
+        const createdCodes = res.codes || [];
+        showToast(`${res.message} Kode: ${createdCodes.join(', ')}`, 'success');
         await refreshAllAdmin();
+        openGeneratedVoucherCardsModal(createdCodes, ownerLabel, sourceText);
       } else showToast(res.message, 'error');
     }
 
     async function adminValidateVch(voucherId, decision) {
-      const res = await apiCall({ action: 'adminValidateVoucher', voucher_id: voucherId, decision });
+      const res = await sendRequest({ action: 'adminValidateVoucher', voucher_id: voucherId, decision });
       showToast(res.message, res.status === 'success' ? 'success' : 'error');
       await refreshAllAdmin();
     }
 
     async function adminDecideRedeem(redemptionId, decision) {
-      const res = await apiCall({ action: 'adminProcessRedemption', redemption_id: redemptionId, decision });
+      const res = await sendRequest({ action: 'adminProcessRedemption', redemption_id: redemptionId, decision });
       showToast(res.message, res.status === 'success' ? 'success' : 'error');
       await refreshAllAdmin();
     }
 
     async function adminChangeUser(userId, role, status) {
-      const res = await apiCall({ action: 'adminUpdateUser', user_id: userId, role, status });
+      const res = await sendRequest({ action: 'adminUpdateUser', user_id: userId, role, status });
       showToast(res.message, res.status === 'success' ? 'success' : 'error');
       await refreshAllAdmin();
     }
 
     async function adminDeleteItem(sheetName, idColumn, idValue) {
-      const res = await apiCall({ action: 'adminDeleteRow', sheetName, idColumn, idValue });
+      const res = await sendRequest({ action: 'adminDeleteRow', sheetName, idColumn, idValue });
       showToast(res.message, res.status === 'success' ? 'success' : 'error');
       await refreshAllAdmin();
     }
@@ -2922,7 +3579,7 @@
 
     async function submitUnitModal(e, unitId) {
       e.preventDefault();
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'adminSaveUnit',
         unit_id: unitId,
         console_type: document.getElementById('mu-type').value,
@@ -2961,7 +3618,7 @@
 
     async function submitProductModal(e, prodId) {
       e.preventDefault();
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'adminSaveProduct',
         prod_id: prodId,
         cat_id: document.getElementById('mp-cat').value,
@@ -2992,7 +3649,7 @@
 
     async function submitCategoryModal(e) {
       e.preventDefault();
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'adminSaveCategory',
         name: document.getElementById('mc-name').value,
         type: document.getElementById('mc-type').value
@@ -3018,7 +3675,7 @@
 
     async function submitRewardModal(e) {
       e.preventDefault();
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'adminSaveReward',
         name: document.getElementById('mr-name').value,
         description: document.getElementById('mr-desc').value,
@@ -3034,7 +3691,7 @@
 
     async function adminSaveAppSettings(e) {
       e.preventDefault();
-      const res = await apiCall({
+      const res = await sendRequest({
         action: 'adminSaveSettings',
         settings: {
           app_name: document.getElementById('set-app-name').value,
